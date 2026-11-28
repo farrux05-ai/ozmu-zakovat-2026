@@ -3,7 +3,7 @@
 # Raqam va manbalar faqat haqiqiy: manba havolasi ishlashi kerak. Intervyu insaytlari jurnaldan olinadi.
 DATA = {
     "loyiha": "",        # loyiha nomi (sarlavhada katta chiqadi)
-    "yonalish": "",      # "2-yo'nalish. Raqamli davlat, huquq va adolat"
+    "yonalish": "5-yo'nalish. Oziq-ovqat va qishloq xo'jaligi",
     "vazifa": "",        # vazifa raqami va nomi
 
     # 2. Muammo
@@ -20,6 +20,16 @@ DATA = {
 
     # 4. Intervyu insaytlari (kamida 3)
     "insaytlar": [
+        {"jurnal": 2, "kim": "To'yxona administratori, Toshkent",
+         "dedi": "Buning uchun pul to'lanmaydi, muammo yo'q.",
+         "tushundik": "Qoldiq axlatga ketadi degan taxminimiz rad etildi: pomoy bepul ketadi, administrator uchun bu muammo emas."},
+        {"jurnal": 3, "kim": "Restoran ish boshqaruvchisi, Toshkent",
+         "dedi": "Olib ketishda bir-ikki marta uzilish bo'lsa, restoran bunday hamkor bilan ishlamaydi.",
+         "tushundik": "Uzilishsiz olib ketish hal qiluvchi shart."},
+        {"jurnal": 5, "kim": "To'yxona ofitsianti, Toshkent",
+         "dedi": "«Kamida 5 ta hisoblayvering, undan kam chiqmaydi lekin.»",
+         "tushundik": "Gap bir to'ydan chiqadigan 25 litrli idishlar haqida. Bitta odamning taxmini, tortilmagan."},
+        # 29.11: boqadiganlar suhbatidan insaytlar shu yerga qo'shiladi (mikro-auditoriya).
         # {"jurnal": 1, "kim": "...", "dedi": "\"jurnaldagi so'zma-so'z iqtibos\"", "tushundik": "..."},
     ],
 

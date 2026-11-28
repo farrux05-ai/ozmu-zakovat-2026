@@ -12,10 +12,10 @@ Bitta fayl: `index.html`. Xarita: Leaflet + OpenStreetMap. Telegram ichida ochil
 ## Nima ishlaydi / nima taqlid
 | Ishlaydi | Taqlid (MVP) |
 |---|---|
-| Restoran: chelak soni, tur, vaqt, rasm bilan e'lon; eng yaqin ferma masofasi | Ma'lumot brauzerda saqlanadi (`localStorage`), server yo'q |
+| Restoran: idish soni, tur, vaqt, rasm bilan e'lon; eng yaqin ferma masofasi | Ma'lumot brauzerda saqlanadi (`localStorage`), server yo'q |
 | Xarita: restoranlar (to'q sariq = ochiq e'lon), fermalar (yashil) | Restoran va fermalar **namuna** (haqiqiy korxonalar emas) |
 | Ferma: masofa bo'yicha e'lonlar, "Olib ketaman", "Qabul: toza / aralash" → reyting | Restoranga xabar yuborish, Telegram bot |
-| Tejov hisobi: hajm × tarif (119 969,79 so'm/m³, Toshkent, 27.11.2026 taklifi) | 1 chelak ≈ 12 kg — **faraz**, intervyu va tarozi bilan almashtiriladi |
+| Hajm hisobi: idishlar soni × 20 kg | 1 idish (25 l) ≈ 20 kg: bitta to'yxona ofitsiantining taxmini (28.11), tortilmagan |
 
 ## Keyingi qadamlar
 1. Telegram bot (@BotFather) va Mini App tugmasi.

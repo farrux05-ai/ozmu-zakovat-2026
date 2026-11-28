@@ -67,13 +67,13 @@
         <label>Restoran</label>
         <select id="resSel" onchange="pickRes()"></select>
         <div class="row">
-          <div><label>Chelaklar soni (20 l)</label><input id="buckets" type="number" min="1" value="3" oninput="calc()"></div>
+          <div><label>Idishlar soni (25 l)</label><input id="buckets" type="number" min="1" value="3" oninput="calc()"></div>
           <div><label>Olib ketish vaqti</label>
             <select id="slot"><option>Bugun 16:00–18:00</option><option>Bugun 22:00–23:00</option><option>Ertaga 08:00–10:00</option></select></div>
         </div>
         <label>Nima bor (faqat ovqat tayyorlashdan oldingi chiqindi)</label>
         <div class="chips" id="types"></div>
-        <label>Chelak rasmi (ixtiyoriy)</label>
+        <label>Idish rasmi (ixtiyoriy)</label>
         <input id="photo" type="file" accept="image/*" capture="environment">
         <p class="note">Faqat kichik "po'st va non" chelagi. Katta umumiy bochka qabul qilinmaydi: ichidagini ko'rib bo'lmaydi.</p>
         <button class="btn" onclick="publish()">E'lon qilish</button>
@@ -82,7 +82,6 @@
         <h2>Bu oy</h2>
         <div class="kpi">
           <div><b id="kKg">0</b><span>kg qayta ishlandi</span></div>
-          <div><b id="kSave">0</b><span>so'm tejaldi (taxmin)</span></div>
           <div><b id="kRate">–</b><span>sifat reytingi</span></div>
         </div>
         <p class="note" id="formula"></p>
@@ -109,9 +108,8 @@
 
 <script>
 // ---------- sozlamalar (manbali yoki aniq belgilangan) ----------
-const TARIF = 119969.79;          // so'm/m³, Toshkent yuridik shaxslar, taklif 27.11.2026 (gazeta.uz)
-const BUCKET_L = 20;              // chelak hajmi, litr
-const KG_PER_BUCKET = 12;         // FARAZ: ~0,6 kg/l; intervyu va tarozi bilan almashtiriladi
+const BUCKET_L = 25;              // idish hajmi, litr (28.11 intervyu, bitta to'yxona ofitsianti)
+const KG_PER_BUCKET = 20;         // "20 dan kam emas" (o'sha intervyu): taxmin, tortilmagan
 const TYPES = ["Sabzavot po'sti", "Meva po'sti", "Non", "Guruch/makaron (pishmagan)"];
 
 // ---------- NAMUNA ma'lumot (haqiqiy korxonalar emas) ----------
@@ -195,19 +193,17 @@ function calc() {
   const id = resSel.value;
   const done = S.offers.filter(o => o.res === id && o.status === "olindi");
   const kg = done.reduce((s, o) => s + o.buckets * KG_PER_BUCKET, 0);
-  const m3 = done.reduce((s, o) => s + o.buckets * BUCKET_L / 1000, 0);
   document.getElementById("kKg").textContent = fmt(kg);
-  document.getElementById("kSave").textContent = fmt(m3 * TARIF);
   document.getElementById("kRate").textContent = rating(id);
   document.getElementById("formula").textContent =
-    `Tejov = olib ketilgan hajm (${m3.toFixed(2)} m³) × tarif ${fmt(TARIF)} so'm/m³. Tarif: Toshkent, yuridik shaxslar, 27.11.2026 taklifi. kg taxminiy (1 chelak ≈ ${KG_PER_BUCKET} kg, faraz).`;
+    `1 idish (${BUCKET_L} l) ≈ ${KG_PER_BUCKET} kg: bitta to'yxona ofitsiantining taxmini, tortilmagan.`;
 }
 function pickRes() {
   const r = resById(resSel.value); drawMap(r); calc();
   const mine = S.offers.filter(o => o.res === r.id).slice().reverse();
   document.getElementById("myOffers").innerHTML = mine.length ? mine.map(o => `
     <div class="offer" style="margin-bottom:8px"><span class="dot" style="background:${o.status === "ochiq" ? "var(--res)" : "var(--farm)"}"></span>
-      <div class="t"><b>${o.buckets} chelak · ≈ ${o.buckets * KG_PER_BUCKET} kg</b>
+      <div class="t"><b>${o.buckets} idish · ≈ ${o.buckets * KG_PER_BUCKET} kg</b>
       <small>${o.slot} · ${o.status === "ochiq" ? "ferma kutilmoqda" : o.status === "band" ? farmById(o.farm).name + " olib ketadi" : "olib ketildi ✓"}</small></div></div>`).join("")
     : `<p class="note">Hali e'lon yo'q.</p>`;
 }
@@ -236,7 +232,7 @@ function renderFarm() {
   document.getElementById("offers").innerHTML = list.length ? list.map(({ o, r, d }) => `
     <div class="offer" style="margin-bottom:12px"><span class="dot"></span>
       <div class="t"><b>${r.name}</b>
-        <small>${d.toFixed(1)} km · ${o.buckets} chelak ≈ ${o.buckets * KG_PER_BUCKET} kg · ${o.slot}</small><br>
+        <small>${d.toFixed(1)} km · ${o.buckets} idish ≈ ${o.buckets * KG_PER_BUCKET} kg · ${o.slot}</small><br>
         ${o.types.map(t => `<span class="tag">${t}</span>`).join("")}<span class="tag ${rating(r.id) === "100%" ? "ok" : ""}">reyting ${rating(r.id)}</span>
         <div class="row" style="margin-top:8px">${
           o.status === "ochiq" ? `<button class="btn small" onclick="take(${o.id})">Olib ketaman</button>`
@@ -247,11 +243,11 @@ function renderFarm() {
 }
 function take(id) {
   const o = S.offers.find(x => x.id === id); o.status = "band"; o.farm = farmSel.value; save();
-  toast("Olib ketish belgilandi. Restoranga xabar yuborildi."); renderFarm();
+  toast("Olib ketish belgilandi. Namuna: restoranga xabar yuborilmaydi."); renderFarm();
 }
 function rate(id, q) {
   const o = S.offers.find(x => x.id === id); o.status = "olindi"; (S.rated[o.res] = S.rated[o.res] || []).push(q); save();
-  toast(q === "toza" ? "Qabul qilindi: toza ✓" : "Aralash deb belgilandi. Restoranga ogohlantirish."); renderFarm();
+  toast(q === "toza" ? "Qabul qilindi: toza ✓" : "Aralash deb belgilandi. Namuna: restoranga xabar yuborilmaydi."); renderFarm();
 }
 
 function toast(t) { const e = document.getElementById("toast"); e.textContent = t; e.classList.add("on"); setTimeout(() => e.classList.remove("on"), 2600); }
