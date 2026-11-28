@@ -2,10 +2,10 @@
 # Faqat haqiqiy suhbatlar. Har biriga: rozilik va nazorat qo'ng'irog'iga rozilik.
 DATA = {
     "intervyular": [
-        # {"kim": "D.R., 20 yosh, Toshkent; ijarada yashovchi talaba; 28.11, yuzma-yuz",
-        #  "kontakt": "+998..., nazorat qo'ng'irog'iga rozilik: ha",
-        #  "dedi": "...  \"so'zma-so'z iqtibos\"",
-        #  "tushundik": "..."},
+        # {"kim": "ism/initsial, yosh, hudud; vazifa uchun u kim; sana, format",
+        #  "kontakt": "telefon yoki Telegram",
+        #  "rozilik": None,   # nazorat qo'ng'irog'i: faqat suhbatdosh aytganidan keyin True / False
+        #  "dedi": "asosiy fikr va \"so'zma-so'z iqtibos\"", "tushundik": "..."},
     ],
     "tasdiqlandi": "",
     "rad_etdi": "",

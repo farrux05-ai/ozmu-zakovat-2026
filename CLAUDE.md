@@ -20,3 +20,6 @@ Bu **topshiriladigan** ish repozitoriysi (shaklning "Repozitoriy yoki ishchi pap
 ## Ish tartibi
 - Reja: `docs/REJA.md`. Hujjatlar: `hujjatlar/` (`python3 build.py`).
 - Har kungi ishni commit qil (ish tarixi baholanadi). **30-noyabr 23:59 dan keyin hech narsa commit qilinmaydi** (admin tasdiqladi).
+
+## Kanvas, pasport, jurnal
+**Qaytadan qurilmaydi.** `hujjatlar/YORIQNOMA.md` ni o'qi, faqat ma'lumot fayllarini to'ldir, `python3 hujjatlar/build.py tekshir` 0 xato berishi kerak.

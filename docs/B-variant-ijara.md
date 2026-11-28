@@ -23,7 +23,7 @@ Toshkentga kelgan talaba arzon ijara e'loniga ishonib, uyni ko'rmasdan "bron" uc
 - [ ] Kompensatsiya uchun shartnoma qanday ro'yxatdan o'tadi (soliq saytida uy egasi kiritadimi?)
 
 ## Mikro-auditoriya (taxmin, intervyuda aniqlanadi)
-Viloyatdan kelgan 1–2-kurs talabasi, 18–20 yosh, yotoqxonada joy ololmagan, Toshkentda birinchi marta ijara qidiradi; oilasi oyiga ~1–1,5 mln so'm ijara to'laydi (raqam intervyudan olinadi).
+Viloyatdan kelgan 1–2-kurs talabasi, 18–20 yosh, yotoqxonada joy ololmagan, Toshkentda birinchi marta ijara qidiradi; ijara summasi intervyudan olinadi.
 
 ## Kimlar bilan intervyu (5–7 ta)
 | # | Kim | Nima bilish kerak |

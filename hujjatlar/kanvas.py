@@ -20,7 +20,7 @@ DATA = {
 
     # 4. Intervyu insaytlari (kamida 3)
     "insaytlar": [
-        # {"kim": "D.R., 20 yosh, Toshkent", "dedi": "\"...\"", "tushundik": "..."},
+        # {"jurnal": 1, "kim": "...", "dedi": "\"jurnaldagi so'zma-so'z iqtibos\"", "tushundik": "..."},
     ],
 
     # 5. Yechim
@@ -37,4 +37,13 @@ DATA = {
     "xavf": "",
     "qadam": "",
     "natija": "",
+
+    # Shakl maydoni "Yechim bir jumlada", 200 belgigacha (kanvasda chiqmaydi)
+    "forma_jumla": "",
+
+    # Har raqamning asosi (PDF'da chiqmaydi, tekshir.py o'qiydi). maydon = raqam yozilgan kalit.
+    # manba: URL (ochildi sanasi bilan) | "jurnal:N" | "hisob: formula" | "faraz" (muammo/raqamda taqiqlangan)
+    "dalillar": [
+        # {"maydon": "raqam", "raqam": "...", "manba": "https://...", "ochildi": "YYYY-MM-DD"},
+    ],
 }

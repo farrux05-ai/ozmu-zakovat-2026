@@ -1,5 +1,15 @@
 # A variant: restoran oshxona chiqindisi → qora askar pashshasi lichinkasi → parranda va baliq ozuqasi
 
+> **OGOHLANTIRISH (28-noyabr): bu qoralama, dalil emas.** Faktlarning ko'pi qidiruv natijasining qisqa matnidan olingan, sahifalar ochib o'qilmagan. Kanvasga ko'chirishdan oldin har biri asl manbada tekshirilsin. Ma'lum xatolar:
+> - Tarif: 119 969,79 so'm/m³ **loyiha**, kuchga kirmagan. Amaldagisi manbada 89 977,57. MVP'dagi tejov hisobi loyiha tarifi bilan chiqadi.
+> - "To'lov maydon bo'yicha emas" deb tasdiqlanmagan: restoran uchun hisoblash tartibi topilmadi. Tejov intervyusiz da'vo qilinmaydi.
+> - 245 ming t va 509 $/t: jadvaldagi ikki havola bu raqamlarning manbasi ekani tekshirilmagan (kursiv maqolasi boshqa raqam, yanvar–martdagi 70 ming t haqida).
+> - Goterra tugatilgan yili (2025) manbada ko'rilmagan.
+> - EI taqiqlari (likopcha qoldig'i, go'ng) uchun manba keltirilmagan.
+> - "3–3,5 t non" shahar maishiy chiqindisidagi non va oziq-ovqat, restoranlarniki emas.
+> - 25,2% qaysi ko'rsatkich va sharoitga tegishli ekani maqoladan o'qilmagan.
+> - 10 m³, 40%, 480 ming so'm, 1 chelak ≈ 12 kg: o'ylab topilgan misollar.
+
 **Holat:** gipoteza (28-noyabr). Intervyular tasdiqlamaguncha hech narsa "dalil" emas.
 **Yo'nalish (tavsiya):** 5. Oziq-ovqat va qishloq xo'jaligi. Qiymat ozuqa oqsilida yaratiladi (import soya shroti o'rnini bosish). Muqobil: 4. Ekologiya.
 
