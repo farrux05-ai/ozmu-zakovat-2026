@@ -21,7 +21,7 @@ DATA = {
     # 4. Intervyu insaytlari (kamida 3)
     "insaytlar": [
         {"jurnal": 2, "kim": "To'yxona administratori, Toshkent",
-         "dedi": "Buning uchun pul to'lanmaydi, muammo yo'q.",
+         "dedi": "«Muammo yo'q, xoli.»",
          "tushundik": "Qoldiq axlatga ketadi degan taxminimiz rad etildi: pomoy bepul ketadi, administrator uchun bu muammo emas."},
         {"jurnal": 3, "kim": "Restoran ish boshqaruvchisi, Toshkent",
          "dedi": "Olib ketishda bir-ikki marta uzilish bo'lsa, restoran bunday hamkor bilan ishlamaydi.",
