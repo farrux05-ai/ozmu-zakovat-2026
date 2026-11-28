@@ -54,7 +54,7 @@ def kanvas(k, jr, j):
         if re.match("https?://", m) and not d.get("ochildi"): e.append(f"dalil[{i}]: manba sahifasi ochib o'qilmagan (ochildi=YYYY-MM-DD)")
         if m == "faraz" and d.get("maydon") in ("muammo", "raqam"): e.append(f"dalil[{i}]: '{d['maydon']}' da faraz bo'lmaydi")
     raq = lambda s: {re.sub(r"[   ]", "", x) for x in re.findall(r"\d+(?:[   ]\d{3})*(?:[.,]\d+)?", s)}
-    for f in ("muammo", "raqam", "soni", "daromadi", "hozir", "yechim", "qancha", "nima_uchun"):
+    for f in ("muammo", "raqam", "kim", "geografiya", "daromadi", "hozir", "soni", "yechim", "kim_tolaydi", "nima_uchun", "qancha", "bepul", "xavf", "qadam", "natija", "forma_jumla"):
         v = re.sub(r"https?://\S+", "", str(k.get(f, "")))
         bor = set().union(*[raq(str(d.get("raqam", ""))) for d in dal if d.get("maydon") == f] or [set()])
         e += [f"{f}: '{n}' raqamiga dalil yozilmagan" for n in sorted(raq(v) - bor)]
