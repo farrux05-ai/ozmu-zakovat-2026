@@ -7,7 +7,8 @@ Bu yerda sprintning birinchi kunidan (27-noyabr 2026) boshlab ish tarixi saqlana
 |---|---|
 | Yo'nalish | 5. Oziq-ovqat va qishloq xo'jaligi |
 | Vazifa | Restoran ovqat qoldig'ini lichinka boqadigan kichik fermerga yem qilib yetkazish |
-| MVP | https://farrux05-ai.github.io/ozmu-zakovat-2026/mvp/ |
+| Loyiha | **Yemish** |
+| MVP | https://farrux05-ai.github.io/ozmu-zakovat-2026/mvp/ (Telegram'da: https://t.me/yemish_uzbot) |
 | Muddat | 30-noyabr 2026 |
 
 ## Nega bu muammo

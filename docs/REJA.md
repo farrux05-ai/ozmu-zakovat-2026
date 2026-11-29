@@ -55,7 +55,8 @@ Qoidalar 3-band: jamoa yo'nalish doirasida **o'z g'oyasini** ishlab chiqadi. Tan
 
 ## Holat (29-noyabr)
 - [x] 7 ta suhbat, jurnal (3 tasi lichinka boqqan yoki boqadigan odam)
-- [x] Kanvas, pasport, MVP (C variant: haftalik jamlangan qatnov), ochiq havola
+- [x] Nom: **Yemish**
+- [x] Kanvas (2 bet), pasport (2 bet), MVP (C variant: haftalik jamlangan qatnov), ochiq havola va Telegram Mini App
 - [ ] MVP'ni fermerga ko'rsatish (javob kelsa, pasport 7-bo'limi)
 - [ ] Video
 - [ ] Shaklni topshirish: 30-noyabr, mo'ljal 20:00, oxirgi muddat 23:59
