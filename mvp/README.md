@@ -1,26 +1,26 @@
 # Qoldiq: MVP-layt
 
-Restorandagi ovqat qoldig'i yaqin lichinka fermeriga yem bo'lib yetib boradi. Telefon brauzerida ochiladigan bitta fayl, ro'yxatdan o'tish kerak emas.
+Bir yo'nalishdagi lichinka fermerlari haftalik yemga birga oldindan to'laydi, restoranlarning saralangan qoldig'i bitta qatnovda yetkaziladi. Bitta fayl, ro'yxatdan o'tish kerak emas.
 
 Ochiq havola: https://farrux05-ai.github.io/ozmu-zakovat-2026/mvp/
 
-1. **Fermer:** kepak xarajatini qoldiq bilan solishtiradi va yem buyurtma qiladi.
-2. **Restoran:** idish sonini kiritadi, plastik ajratilganini belgilaydi.
-3. **Yetkazish:** buyurtmalar bitta qatnovga yig'iladi, qatnov oqlanish-oqlanmasligi ko'rinadi (asosiy xavf).
+1. **Fermer:** kepak bilan solishtirish, haftalik buyurtma, "Hafta ochiladimi?".
+2. **Restoran:** idish soni va hajmi, plastik ajratilgani; shu restoran uchun o'rganilgan kg/litr.
+3. **Qatnov:** kerakli restoranlarni tanlab yo'l tuzadi, haydovchi kilo yozadi, ilova o'rganadi.
 
-## Ishga tushirish (lokal)
-```bash
-python3 -m http.server 8765 --directory mvp
-```
+## Hisoblash
+- **Kilo bashorati:** har restoran uchun kg/litr, Bayes o'rtachasi (boshlang'ich 0,5 ikkita kuzatuvga teng). Chatbot yoki tashqi SI yo'q.
+- **Yo'l:** eng yaqin qo'shni + 2-opt; yuk yetguncha eng ko'p yo'l tejaydigan restoran chiqariladi. Masofa to'g'ri chiziq bo'yicha.
 
 ## Taxminlar
 | Taxmin | Asosi |
 |---|---|
-| 800 so'm/kg | faraz |
-| Qatnov 60 000 so'm | faraz |
-| 1 kg kepak o'rniga 2,9 kg qoldiq | suhbatdoshlar gapidan (5 / 1,7), o'lchov emas |
-| Idishning yarmi ovqat | suhbatdosh gapidan |
-| 1 l ≈ 1 kg | faraz |
+| 800 so'm/kg, qatnov 200 000 so'm, 1 l ≈ 1 kg | faraz |
+| 1 kg kepak o'rniga 2,9 kg qoldiq; idishning yarmi ovqat | suhbatdoshlar gapidan, o'lchov emas |
 
 ## Taqlid
-Server yo'q, ma'lumot `localStorage` da. Restoran va ferma **namuna**. Yetkazish, xabar va to'lov yo'q.
+Server yo'q (`localStorage`). Restoran va fermalar, "namuna kilolar" o'ylab topilgan. To'lov, yetkazish, xabar va sifat bahosi yo'q.
+
+```bash
+python3 -m http.server 8765 --directory mvp
+```

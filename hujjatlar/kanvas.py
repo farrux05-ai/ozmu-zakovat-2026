@@ -35,22 +35,22 @@ DATA = {
     ],
 
     # 5. Yechim
-    "yechim": "Qoldiq: Toshkentdagi restoranlardan saralangan ovqat qoldig'ini yig'ib, miqdorini taxminan hisoblab, yaqin lichinka fermeriga har kuni yetkazadigan xizmat. Restoran telefonda idish soni va vaqtni belgilaydi, plastik va salfetka ajratiladi. Fermer xaritada yaqin e'lonlarni ko'radi, oladiganini tanlaydi, qabulda sifatni \"toza\" yoki \"aralash\" deb baholaydi. Kepakdan farqi: narxi yetkazilgan kilogramm uchun va kepakdan arzon bo'lishi kerak. Tanish orqali olib ketishdan farqi: jadval, hisob va sifat bahosi bor, bir manba to'xtasa boshqasi o'rnini bosadi.",        # 4–6 gap
+    "yechim": "Qoldiq: bir yo'nalishdagi fermerlar haftalik yemga birga buyurtma berib, oldindan to'laydi. Yig'ilgan pul qatnovni qoplasagina hafta ochiladi va restoranlar bilan jadval tuziladi. Restoran idishini belgilaydi, plastik va salfetkani ajratadi, yollangan mashina har kuni bitta qatnovda yig'ib, fermerlarga tarqatadi. Ilova har restoranning haqiqiy kilosini o'rganib, yukni bashorat qiladi, kerakli restoranlarni tanlab, qisqa yo'l tuzadi. Tanish orqali olib ketishdan farqi: jadval va hisob bor, bir manba to'xtasa boshqasi o'rnini bosadi.",        # 4–6 gap
     "mvp_havola": "https://farrux05-ai.github.io/ozmu-zakovat-2026/mvp/",
 
     # 6. Biznes-model
-    "kim_tolaydi": "Lichinka boqadigan fermer. Restoran to'lamaydi.",
+    "kim_tolaydi": "Lichinka boqadigan fermer, haftalik, oldindan. Restoran to'lamaydi.",
     "nima_uchun": "Saralangan, hisobli va har kuni keladigan yem uchun, yetkazilgan kilogrammiga.",
-    "qancha": "Taxminiy narx 800 so'm/kg (faraz). Yuqori chegara: 5 kg qoldiq va 1,7 kg kepak bittadan kilo lichinka bersa, 1 kg kepak o'rniga 2,9 kg qoldiq ketadi, ya'ni narx 1 100 so'mdan oshmaydi. Bitta fermer: oyiga 2,9 t × 800 = 2,3 mln so'm, kepakka esa 3,2–3,6 mln. Bunga 4 ta o'rta restoran yetadi (biridan kuniga kamida 27 kg). Kunlik tushum 78 ming so'm: mashina shundan arzon bo'lsagina model ishlaydi, xarajati hali o'lchanmagan.",
+    "qancha": "Narx 800 so'm/kg (faraz). Yuqori chegara: 5 kg qoldiq va 1,7 kg kepak bittadan kilo lichinka bersa, 1 kg kepak o'rniga 2,9 kg qoldiq ketadi, ya'ni narx 1 100 so'mdan oshmaydi. Fermer oyiga 2,9 t × 800 = 2,3 mln so'm to'laydi (kepakka 3,2–3,6 mln). 4 fermer kuniga 388 kg oladi, buni 15 ta o'rta restoran beradi (biridan kamida 27 kg). Tushum 310 ming so'm/kun: mashina va haydovchi shundan arzon bo'lsa, model ishlaydi.",
     "bepul": "Restoran uchun bepul: foydasi uzilishsiz olib ketish. Xarajatni fermer to'lovi qoplaydi, grantga tayanmaymiz.",
 
     # 7–8. Xavf va tekshirish
-    "xavf": "Taxminimiz: saralangan qoldiqni fermerga yetkazish u o'rnini bosgan kepakdan arzon tushadi va fermer uni doimiy oladi. Lichinka bilan 3 yil shug'ullangan suhbatdosh buning aksini aytdi: yetkazish qimmat, doimiy oluvchi yo'q. Restoran boshqaruvchisi ham yetkazish oqlanmasligi mumkin dedi. Ular haq bo'lsa, g'oya ishlamaydi.",
-    "qadam": "7 kun davomida 4 ta restorandan bitta fermerga (bitta idishni sinashga og'zaki rozi bo'lgan) har kuni qoldiq olib boramiz. Har idish tortiladi, yo'l va vaqt yoziladi. Fermer bir xil ikki partiyani boqadi: biriga kepak, biriga qoldiq, ketgan yem va chiqqan lichinka tortiladi. Byudjet: mashina va yoqilg'i $300, idish va tarozi $100, kepak $50, zaxira $50.",
-    "natija": "Uchalasi bajarilsa: yetkazish 800 so'm/kg dan oshmadi; 1 kg kepak o'rnini 3 kg gacha qoldiq bosdi; fermer keyingi haftaga oldindan pul to'ladi.",
+    "xavf": "Taxminimiz: bir yo'nalishda kamida 3 ta fermer haftalik yemga oldindan to'laydi va shu pul qatnovni qoplaydi. Hozir faol fermer bilan bitta suhbatimiz bor. 3 yil shug'ullangan suhbatdosh aksini aytdi: yetkazish qimmat, doimiy oluvchi yo'q. U haq bo'lsa, g'oya ishlamaydi.",
+    "qadam": "1–2-kun: 4 ta fermerga bir haftalik yemni oldindan to'lash taklif qilinadi. 3–7-kun: to'laganlarga restoranlardan yollangan mashinada yetkazamiz, har qatnovning pul, km va kilosi yoziladi. Bitta fermer bir xil ikki partiyani (kepak va qoldiq) boqib solishtiradi. Byudjet: mashina va yoqilg'i $300, idish va tarozi $100, kepak $50, zaxira $50.",
+    "natija": "Uchalasi bajarilsa: 4 fermerdan 3 tasi oldindan to'ladi; qatnov xarajati yig'ilgan puldan oshmadi; 1 kg kepak o'rnini 3 kg gacha qoldiq bosdi.",
 
     # Shakl maydoni "Yechim bir jumlada", 200 belgigacha (kanvasda chiqmaydi)
-    "forma_jumla": "Qoldiq: restoranlarning saralangan ovqat qoldig'ini jadval bilan yaqin lichinka fermeriga kepakdan arzon yem sifatida yetkazib beradigan xizmat.",
+    "forma_jumla": "Qoldiq: lichinka fermerlari haftalik yemga birga oldindan to'laydi, biz restoranlarning saralangan ovqat qoldig'ini bitta jamlangan qatnovda yetkazamiz.",
 
     # Har raqamning asosi (PDF'da chiqmaydi, tekshir.py o'qiydi). maydon = raqam yozilgan kalit.
     # manba: URL (ochildi sanasi bilan) | "jurnal:N" | "hisob: formula" | "faraz" (muammo/raqamda taqiqlangan)
@@ -65,6 +65,12 @@ DATA = {
         {"maydon": "soni", "raqam": "4 5 29", "manba": "hisob: sardor OLX'da sanagan, 29.11.2026"},
         {"maydon": "hozir", "raqam": "200, 300", "manba": "jurnal:5"},
         {"maydon": "soni", "raqam": "2", "manba": "jurnal:5"},
+        {"maydon": "qancha", "raqam": "4, 388", "manba": "hisob: 4 fermer x 2900 kg / 30 = 97 kg/kun"},
+        {"maydon": "qancha", "raqam": "15", "manba": "hisob: 388 kg : 27 kg = 14,4; jurnal:3 (kamida 15–20 restoran)"},
+        {"maydon": "qancha", "raqam": "310", "manba": "hisob: 388 kg x 800"},
+        {"maydon": "xavf", "raqam": "3", "manba": "hisob: rejadagi chegara; jurnal:7 (3 yil)"},
+        {"maydon": "qadam", "raqam": "1, 2, 4, 3, 7, 300, 100, 50", "manba": "hisob: sinov rejasi, $500 taqsimoti (xarajatlar faraz)"},
+        {"maydon": "natija", "raqam": "4, 3, 1", "manba": "hisob: sinov chegaralari"},
         {"maydon": "qancha", "raqam": "800", "manba": "faraz"},
         {"maydon": "qancha", "raqam": "5", "manba": "hisob: jurnal:7, 20 t qurt 100 t mahsulot yeydi = 5 kg/kg (bitta suhbatdosh gapi, o'lchov emas)"},
         {"maydon": "qancha", "raqam": "1,7", "manba": "jurnal:5"},
@@ -73,11 +79,6 @@ DATA = {
         {"maydon": "qancha", "raqam": "1 100", "manba": "hisob: 3200 / 2,9 = 1103"},
         {"maydon": "qancha", "raqam": "2,3", "manba": "hisob: 2900 kg x 800"},
         {"maydon": "qancha", "raqam": "3,2 3,6", "manba": "hisob: 1000 kg / 25 kg x 80–90 ming so'm"},
-        {"maydon": "qancha", "raqam": "4", "manba": "hisob: 97 kg/kun : 27 kg = 3,6"},
         {"maydon": "qancha", "raqam": "27", "manba": "hisob: 10 t / 365, quyi chegara, https://doi.org/10.1016/j.spc.2021.09.018"},
-        {"maydon": "qancha", "raqam": "78", "manba": "hisob: 2900 / 30 = 97 kg x 800"},
-        {"maydon": "xavf", "raqam": "3", "manba": "jurnal:7"},
-        {"maydon": "qadam", "raqam": "7, 4, 300, 100, 50", "manba": "hisob: sinov rejasi, $500 taqsimoti (xarajatlar faraz)"},
-        {"maydon": "natija", "raqam": "800 1 3", "manba": "hisob: biznes-model chegaralari"},
     ],
 }

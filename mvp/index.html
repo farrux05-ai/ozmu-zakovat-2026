@@ -47,6 +47,7 @@
   .sum { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); } .sum:last-child { border:0; }
   .verdict { border-radius:12px; padding:10px 12px; margin-top:10px; font-weight:700; background:#E6F3EB; color:var(--acc); } .verdict.bad { background:#FBEAE7; color:var(--warn); }
   .link { border:0; background:none; color:var(--mute); text-decoration:underline; font-size:13px; padding:8px; display:block; margin:0 auto; }
+  .step { display:flex; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); } .step > b { flex:none; width:24px; height:24px; border-radius:50%; background:var(--res); color:#fff; display:grid; place-items:center; font-size:12px; } .step.f > b { background:var(--farm); } .step .t { flex:1; } .step small { color:var(--mute); display:block; } .step input { width:84px; flex:none; }
 </style>
 </head>
 <body>
@@ -59,57 +60,58 @@
   <div class="tabs">
     <button id="tabf" onclick="tab('f')">1. Fermer</button>
     <button id="tabr" onclick="tab('r')">2. Restoran</button>
-    <button id="taby" onclick="tab('y')">3. Yetkazish</button>
+    <button id="taby" onclick="tab('y')">3. Qatnov</button>
   </div>
   <div id="map"></div>
   <main>
     <section id="f">
       <div class="card">
-        <h2>Yemga qancha ketyapti?</h2>
-        <label>Oyiga necha kg kepak olasiz?</label>
-        <input id="kepak" type="number" min="1" value="1000" oninput="calc()">
-        <label>1 qop (25 kg) necha so'm?</label>
-        <input id="qop" type="number" min="1" value="85000" oninput="calc()">
-        <div style="margin-top:8px">
-          <div class="sum"><span>Hozir kepakka</span><b id="cK"></b></div>
-          <div class="sum"><span>Qoldiq bilan, taxminan</span><b id="cQ"></b></div>
-          <div class="sum"><span>Farqi, oyiga</span><b id="cF"></b></div>
+        <h2>Haftalik yem</h2>
+        <label>Fermer</label><select id="farm" onchange="pick()"></select>
+        <div class="row">
+          <div><label>Oyiga kepak, kg</label><input id="kepak" type="number" min="1" value="1000" oninput="calc()"></div>
+          <div><label>1 qop (25 kg), so'm</label><input id="qop" type="number" min="1" value="85000" oninput="calc()"></div>
         </div>
-        <p class="note" id="cN"></p>
+        <div style="margin-top:8px">
+          <div class="sum"><span>Hozir kepakka, oyiga</span><b id="cK"></b></div>
+          <div class="sum"><span>Qoldiq bilan, taxminan</span><b id="cQ"></b></div>
+          <div class="sum"><span>Haftalik buyurtma</span><b id="cW"></b></div>
+        </div>
+        <button id="pay" class="btn" onclick="pay()"></button>
+        <p class="note">Taxmin: 1 kg kepak o'rniga 2,9 kg qoldiq, 800 so'm/kg. Hali o'lchanmagan. Namuna: pul olinmaydi.</p>
       </div>
-      <div class="card"><h2>Bugungi yem</h2><div id="offers"></div></div>
-      <div class="card"><h2>Buyurtmalarim</h2><div id="orders"></div></div>
+      <div class="card"><h2>Hafta ochiladimi?</h2>
+        <label>Bir kunlik qatnov xarajati, so'm (mashina va haydovchi, faraz)</label>
+        <input id="cost" type="number" min="0" value="200000" oninput="money()">
+        <div style="margin-top:8px">
+          <div class="sum"><span>Oldindan to'lagan fermerlar</span><b id="mN"></b></div>
+          <div class="sum"><span>Yig'ilgan pul, kuniga</span><b id="mIn"></b></div>
+          <div class="sum"><span>1 kg yetkazish</span><b id="mOne"></b></div>
+        </div>
+        <div id="mV" class="verdict"></div>
+      </div>
     </section>
 
     <section id="r" class="hide">
       <div class="card">
         <h2>Bugungi qoldiq</h2>
-        <label>Restoran</label><select id="res" onchange="render()"></select>
+        <label>Restoran</label><select id="res" onchange="pickRes()"></select>
         <div class="row">
-          <div><label>Idishlar soni</label><input id="n" type="number" min="1" value="3"></div>
-          <div><label>Idish hajmi</label><select id="l"><option value="20">20 l</option><option value="30" selected>30 l</option><option value="40">40 l</option></select></div>
+          <div><label>Idishlar soni</label><input id="n" type="number" min="1" value="2"></div>
+          <div><label>Idish hajmi</label><select id="l"><option value="20">20 l</option><option value="30">30 l</option><option value="40">40 l</option></select></div>
         </div>
         <label style="display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink)"><input id="clean" type="checkbox"> Plastik, salafan va salfetka ajratilgan</label>
-        <button class="btn" onclick="publish()">Tayyor, olib keting</button>
-        <p class="note">Restoran uchun bepul. Kg taxminiy: idishning yarmi ovqat, 1 l ≈ 1 kg.</p>
+        <button class="btn" onclick="publish()">Tayyor</button>
+        <button class="btn ghost" onclick="skip()">Bugun yo'q</button>
+        <p class="note" id="rN"></p>
       </div>
-      <div class="card"><h2>E'lonlarim</h2><div id="mine"></div></div>
+      <div class="card"><h2>Kilo bashorati</h2><div id="learn"></div>
+        <p class="note">Bir xil idish har joyda har xil og'irlikda. Ilova har qatnovdagi haqiqiy kiloni eslab, shu restoranning keyingi yukini aniqroq aytadi.</p></div>
     </section>
 
     <section id="y" class="hide">
-      <div class="card"><h2>Bugungi qatnov</h2><div id="route"></div></div>
-      <div class="card">
-        <h2>Qatnov oqlanadimi?</h2>
-        <label>Bir qatnov xarajati, so'm (mashina va haydovchi)</label>
-        <input id="cost" type="number" min="0" value="60000" oninput="money()">
-        <div style="margin-top:8px">
-          <div class="sum"><span>Yuk</span><b id="mKg"></b></div>
-          <div class="sum"><span>Fermer to'laydi</span><b id="mIn"></b></div>
-          <div class="sum"><span>1 kg yetkazish</span><b id="mOne"></b></div>
-        </div>
-        <div id="mV" class="verdict"></div>
-        <p class="note">Bu bizning asosiy xavfimiz. 60 000 so'm faraz, haqiqiy xarajat 1 haftalik sinovda o'lchanadi.</p>
-      </div>
+      <div class="card"><h2>Bugungi qatnov</h2><div id="plan"></div></div>
+      <div class="card hide" id="sumCard"><h2>Bashorat qanchalik to'g'ri chiqdi</h2><div id="acc"></div></div>
     </section>
     <button class="link" onclick="reset()">Namunani boshidan boshlash</button>
   </main>
@@ -118,115 +120,161 @@
 
 <script>
 // ---------- taxminlar (kanvas, 6-bo'lim) ----------
-const NARX = 800;        // so'm/kg, FARAZ
-const NISBAT = 2.9;      // 1 kg kepak o'rniga kg qoldiq: 5 / 1,7, suhbatdoshlar gapidan, O'LCHOV EMAS
-const kg = o => o.n * o.l * 0.5;   // idishning yarmi ovqat (intervyu), 1 l ≈ 1 kg (faraz)
+const NARX = 800, NISBAT = 2.9;   // so'm/kg FARAZ; 5 / 1,7 suhbatdoshlar gapidan, O'LCHOV EMAS
+const K0 = 0.5, ISHONCH = 2;      // boshlang'ich kg/litr (yarmi ovqat, 1 l ≈ 1 kg) va u nechta kuzatuvga teng
 
 // ---------- NAMUNA ma'lumot (haqiqiy korxonalar emas) ----------
-const RES = [
-  { id:"r1", name:"Namuna restoran 1 (Chilonzor)", lat:41.2856, lng:69.2034 },
-  { id:"r2", name:"Namuna restoran 2 (Sergeli)", lat:41.2260, lng:69.2210 },
-  { id:"r3", name:"Namuna restoran 3 (Uchtepa)", lat:41.2990, lng:69.1760 },
-  { id:"r4", name:"Namuna restoran 4 (Yakkasaroy)", lat:41.2850, lng:69.2520 },
-];
-const FARM = { name:"Namuna ferma (Zangiota)", lat:41.2060, lng:69.1480 };
-const START = () => ({ next:4, list:[
-  { id:1, res:"r2", n:2, l:30, st:"ochiq" },
-  { id:2, res:"r3", n:2, l:40, st:"ochiq" },
-  { id:3, res:"r4", n:3, l:20, st:"ochiq" } ], rate:{} });
-let S = JSON.parse(localStorage.getItem("qoldiq3") || "null") || START();
-const save = () => localStorage.setItem("qoldiq3", JSON.stringify(S));
+const RES = [["Chilonzor",41.2856,69.2034],["Yunusobod",41.3500,69.2862],["Sergeli",41.2260,69.2210],["Mirzo Ulug'bek",41.3272,69.3348],
+  ["Uchtepa",41.2990,69.1760],["Yakkasaroy",41.2850,69.2520],["Olmazor",41.3450,69.2180],["Mirobod",41.2920,69.2800],
+  ["Chilonzor 2",41.2700,69.1900],["Shayxontohur",41.3230,69.2350],["Bektemir",41.2300,69.3350],["Yashnobod",41.2990,69.3300],
+  ["Uchtepa 2",41.3080,69.1620],["Yakkasaroy 2",41.2740,69.2350],["Sergeli 2",41.2400,69.2050]]
+  .map((x, i) => ({ id:"r" + i, name:`Namuna restoran ${i + 1} (${x[0]})`, lat:x[1], lng:x[2] }));
+const FARMS = [["A",41.2060,69.1480],["B",41.1850,69.1200],["C",41.1620,69.0950],["D",41.1400,69.0700]]
+  .map((x, i) => ({ id:"f" + i, name:`Namuna ferma ${x[0]}`, lat:x[1], lng:x[2] }));
+const START = () => ({ pay:{ f1:97, f2:97 },
+  day:Object.fromEntries(RES.map((r, i) => [r.id, { n:[2,3,2][i % 3], l:[30,20,40][i % 3], on:true }])), hist:{}, last:null });
+let S = JSON.parse(localStorage.getItem("qoldiq4") || "null") || START(), route = null;
+const save = () => localStorage.setItem("qoldiq4", JSON.stringify(S));
 
 const $ = id => document.getElementById(id);
 const som = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, " ") + " so'm";
-const rest = id => RES.find(r => r.id === id);
-function km(a, b) {                       // haversine
+const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
+function km(a, b) {                       // haversine, to'g'ri chiziq
   const x = v => v * Math.PI / 180, h = Math.sin(x(b.lat - a.lat) / 2) ** 2 +
     Math.cos(x(a.lat)) * Math.cos(x(b.lat)) * Math.sin(x(b.lng - a.lng) / 2) ** 2;
   return 12742 * Math.asin(Math.sqrt(h));
 }
-const near = o => km(rest(o.res), FARM);
-const baho = id => { const r = S.rate[id] || []; return r.length ? ` · toza ${Math.round(100 * r.filter(x => x).length / r.length)}%` : ""; };
-const row = (o, color, sub, btn) => `<div class="offer" style="margin-bottom:12px"><span class="dot" style="background:${color}"></span>
-  <div class="t"><b>${rest(o.res).name}</b><small>${o.n} ta ${o.l} l idish ≈ ${kg(o)} kg · ${sub}</small>${btn ? `<div class="row" style="margin-top:8px">${btn}</div>` : ""}</div></div>`;
-const put = (id, html, empty) => $(id).innerHTML = html || `<p class="note" style="margin:0">${empty}</p>`;
+
+// ---------- kilo bashorati: har restoran uchun kg/litr o'rganiladi (Bayes o'rtachasi) ----------
+const coef = id => { const h = S.hist[id] || []; return (K0 * ISHONCH + sum(h, x => x)) / (ISHONCH + h.length); };
+const predict = r => Math.round(S.day[r.id].n * S.day[r.id].l * coef(r.id));
+
+// ---------- yo'l: kerakli restoranlarni tanlash va tartiblash (eng yaqin qo'shni + 2-opt) ----------
+const len = p => p.slice(1).reduce((t, x, i) => t + km(p[i], x), 0);
+function best(stops, farms) {
+  let left = [...stops], p = [...farms], cur = farms[0];
+  while (left.length) { left.sort((a, b) => km(a, cur) - km(b, cur)); cur = left.shift(); p.unshift(cur); }
+  for (let on = true; on;) { on = false;
+    for (let i = 0; i < stops.length; i++) for (let j = i + 1; j < stops.length; j++) {
+      const q = [...p.slice(0, i), ...p.slice(i, j + 1).reverse(), ...p.slice(j + 1)];
+      if (len(q) < len(p) - 1e-9) { p = q; on = true; } } }
+  return p;
+}
+function plan() {
+  const farms = FARMS.filter(f => S.pay[f.id]), need = sum(farms, f => S.pay[f.id]);
+  const ready = RES.filter(r => S.day[r.id].on);
+  let use = [...ready], path = best(use, farms);
+  for (;;) {                              // eng ko'p yo'l tejaydigan restoranni birma-bir chiqarish, yuk yetguncha
+    const total = sum(use, predict); let top = null;
+    use.forEach(r => { if (total - predict(r) < need) return;
+      const p = best(use.filter(x => x !== r), farms), g = len(path) - len(p);
+      if (!top || g > top.g) top = { r, p, g }; });
+    if (!top) break;
+    use = use.filter(x => x !== top.r); path = top.p;
+  }
+  return { path, use, farms, need, load:sum(use, predict), ready:ready.length };
+}
 
 // ---------- xarita ----------
-const map = L.map("map", { zoomControl:false }).setView([41.25, 69.20], 11);
+const map = L.map("map", { zoomControl:false }).setView([41.25, 69.20], 10);
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:18, attribution:"© OpenStreetMap" }).addTo(map);
 const layer = L.layerGroup().addTo(map);
-const dot = (p, c, s, t) => L.marker([p.lat, p.lng], { icon:L.divIcon({ className:"", iconSize:[s, s],
-  html:`<div style="width:${s}px;height:${s}px;border-radius:50%;background:${c};border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)"></div>` }) }).bindPopup(t).addTo(layer);
 function drawMap() {
   layer.clearLayers();
-  dot(FARM, "#2F8F5B", 24, FARM.name);
-  RES.forEach(r => {
-    const o = S.list.filter(x => x.res === r.id && (x.st === "ochiq" || x.st === "buyurtma"));
-    dot(r, o.length ? "#E07A2E" : "#B9C1BB", o.length ? 20 : 14, r.name + (o.length ? `<br>≈ ${o.reduce((s, x) => s + kg(x), 0)} kg` : ""));
+  if (route) L.polyline(route.path.map(x => [x.lat, x.lng]), { color:"#2F8F5B", weight:4 }).addTo(layer);
+  [...RES, ...FARMS].forEach(x => {
+    const f = x.id[0] === "f", on = f ? S.pay[x.id] : route ? route.use.includes(x) : S.day[x.id].on, s = f ? 20 : 14;
+    L.marker([x.lat, x.lng], { icon:L.divIcon({ className:"", iconSize:[s, s], html:`<div style="width:${s}px;height:${s}px;border-radius:50%;background:${on ? (f ? "#2F8F5B" : "#E07A2E") : "#B9C1BB"};border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)"></div>` }) }).bindPopup(x.name).addTo(layer);
   });
-  const path = trip().map(o => [rest(o.res).lat, rest(o.res).lng]);
-  if (path.length) L.polyline([...path, [FARM.lat, FARM.lng]], { color:"#2F8F5B", weight:4, dashArray:"6 6" }).addTo(layer);
 }
 
 // ---------- 1. fermer ----------
+const perDay = () => Math.round(Math.max(0, +$("kepak").value || 0) * NISBAT / 30);
 function calc() {
-  const k = Math.max(0, +$("kepak").value || 0), a = k / 25 * (+$("qop").value || 0), q = k * NISBAT * NARX;
-  $("cK").textContent = som(a); $("cQ").textContent = som(q);
-  $("cF").textContent = a >= q ? som(a - q) : "kepak arzonroq";
-  $("cN").textContent = `Taxmin: 1 kg kepak o'rniga ${String(NISBAT).replace(".", ",")} kg qoldiq, ${NARX} so'm/kg yetkazib berish bilan. Hali o'lchanmagan, 1 haftalik sinovda tekshiriladi.`;
+  const k = Math.max(0, +$("kepak").value || 0);
+  $("cK").textContent = som(k / 25 * (+$("qop").value || 0)); $("cQ").textContent = som(k * NISBAT * NARX);
+  $("cW").textContent = `${perDay() * 7} kg · ${som(perDay() * 7 * NARX)}`;
 }
-const order = id => { one(id).st = "buyurtma"; done("Buyurtma berildi, yetkazamiz"); };
-const rate = (id, ok) => { const o = one(id); o.st = "baholandi"; o.ok = ok; (S.rate[o.res] = S.rate[o.res] || []).push(ok); done("Rahmat, baho saqlandi"); };
+function pick() { const on = S.pay[$("farm").value]; $("pay").textContent = on ? "Bekor qilish" : "Oldindan to'lash (namuna)"; $("pay").className = "btn" + (on ? " ghost" : ""); }
+function pay() {
+  const id = $("farm").value;
+  if (S.pay[id]) delete S.pay[id]; else { if (!perDay()) return toast("Kepak miqdorini yozing"); S.pay[id] = perDay(); }
+  done(S.pay[id] ? "To'lov belgilandi (namuna)" : "Buyurtma bekor qilindi");
+}
+const need = () => sum(Object.values(S.pay), x => x), cost = () => Math.max(0, +$("cost").value || 0);
+const open = () => need() > 0 && need() * NARX >= cost();
+function money() {
+  const w = need();
+  $("mN").textContent = `${Object.keys(S.pay).length} ta · ${w} kg/kun`; $("mIn").textContent = som(w * NARX); $("mOne").textContent = w ? som(cost() / w) : "–";
+  $("mV").className = "verdict" + (open() ? "" : " bad");
+  $("mV").textContent = open() ? "Hafta ochiladi: pul qatnovni qoplaydi" : `Hafta ochilmaydi: kuniga yana ${Math.max(1, Math.ceil(cost() / NARX) - w)} kg buyurtma kerak`;
+  if (!open()) route = null; showPlan(); drawMap();
+}
 
 // ---------- 2. restoran ----------
+function pickRes() {
+  const r = RES.find(x => x.id === $("res").value), d = S.day[r.id], h = S.hist[r.id] || [];
+  $("n").value = d.n; $("l").value = d.l; $("clean").checked = false;
+  $("rN").textContent = `Holat: ${d.on ? `tayyor, ≈ ${predict(r)} kg` : "bugun yo'q"}. Restoran uchun bepul.`;
+  $("learn").innerHTML = `<div class="sum"><span>Bu restoranda 1 l</span><b>≈ ${coef(r.id).toFixed(2).replace(".", ",")} kg</b></div><div class="sum"><span>O'rganilgan qatnovlar</span><b>${h.length}</b></div>`;
+}
 function publish() {
   if (!$("clean").checked) return toast("Avval plastik, salafan va salfetkani ajrating");
-  S.list.push({ id:S.next++, res:$("res").value, n:Math.max(1, Math.floor(+$("n").value) || 1), l:+$("l").value, st:"ochiq" });
-  $("clean").checked = false; done("E'lon fermerga ko'rindi");
+  S.day[$("res").value] = { n:Math.max(1, Math.floor(+$("n").value) || 1), l:+$("l").value, on:true }; done("Tayyor deb belgilandi");
 }
+function skip() { S.day[$("res").value].on = false; done("Bugun qatnovga kirmaydi"); }
 
-// ---------- 3. yetkazish ----------
-const trip = () => S.list.filter(o => o.st === "buyurtma").sort((a, b) => near(b) - near(a));
-const deliver = () => { trip().forEach(o => o.st = "yetkazildi"); done("Yetkazildi. Fermer sifatini baholaydi"); };
-function money() {
-  const w = trip().reduce((s, o) => s + kg(o), 0), c = Math.max(0, +$("cost").value || 0), need = Math.ceil(c / NARX), v = $("mV");
-  $("mKg").textContent = `≈ ${w} kg`; $("mIn").textContent = som(w * NARX); $("mOne").textContent = w ? som(c / w) : "–";
-  v.className = "verdict" + (w && w * NARX >= c ? "" : " bad");
-  v.textContent = !w ? `Kamida ${need} kg yuk kerak` : w * NARX >= c ? "Oqlanadi: yetkazish narxdan arzon" : `Oqlanmaydi: yana ${need - w > 0 ? Math.ceil(need - w) : 0} kg kerak`;
+// ---------- 3. qatnov ----------
+function build() {
+  const have = sum(RES.filter(r => S.day[r.id].on), predict);
+  if (have < need()) return toast(`Yuk yetmaydi: ${need()} kg kerak, ${have} kg bor`);
+  route = plan(); showPlan(); drawMap();
+}
+function showPlan() {
+  if (!open()) return $("plan").innerHTML = `<p class="note" style="margin:0">Hafta hali ochilmagan. "1. Fermer" da yana bitta fermer oldindan to'lasin.</p>`;
+  if (!route) return $("plan").innerHTML = `<p class="note" style="margin:0">Kerak: ${need()} kg. Tayyor restoranlar: ${RES.filter(r => S.day[r.id].on).length} ta.</p><button class="btn" onclick="build()">Yo'lni hisoblash</button>`;
+  const L1 = len(route.path);
+  $("plan").innerHTML = `
+    <div class="sum"><span>Tanlandi</span><b>${route.use.length} / ${route.ready} restoran</b></div>
+    <div class="sum"><span>Bashorat yuk</span><b>≈ ${route.load} kg (kerak ${route.need})</b></div>
+    <div class="sum"><span>Yo'l (to'g'ri chiziq)</span><b>${L1.toFixed(0)} km</b></div>
+    <p class="note">Haydovchi har bekatda haqiqiy kiloni yozadi.</p>` +
+    route.path.map((x, i) => x.id[0] === "f"
+      ? `<div class="step f"><b>${i + 1}</b><div class="t">${x.name}<small>${S.pay[x.id]} kg tushiriladi</small></div></div>`
+      : `<div class="step"><b>${i + 1}</b><div class="t">${x.name}<small>${S.day[x.id].n} ta ${S.day[x.id].l} l · bashorat ${predict(x)} kg</small></div><input id="w_${x.id}" type="number" min="0" placeholder="kg" aria-label="Haqiqiy kg"></div>`).join("") +
+    `<button class="btn ghost" onclick="sample()">Kilolarni namuna bilan to'ldirish</button><button class="btn" onclick="finish()">Qatnov tugadi</button>`;
+}
+// namuna kilolar: har restoranning o'z (to'qilgan) og'irligi bor, o'rganishni ko'rsatish uchun
+function sample() { route.use.forEach(r => { const i = RES.indexOf(r); $("w_" + r.id).value = Math.round(S.day[r.id].n * S.day[r.id].l * (0.4 + (i * 7 % 10) * 0.04)); }); }
+function finish() {
+  const got = route.use.map(r => ({ r, w:+$("w_" + r.id).value })).filter(x => x.w > 0);
+  if (!got.length) return toast("Kamida bitta bekatda kg yozing");
+  const before = sum(got, x => Math.abs(predict(x.r) - x.w)) / got.length;
+  got.forEach(x => (S.hist[x.r.id] = S.hist[x.r.id] || []).push(x.w / (S.day[x.r.id].n * S.day[x.r.id].l)));
+  const after = sum(got, x => Math.abs(predict(x.r) - x.w)) / got.length;
+  S.last = { n:got.length, before, after }; route = null; done("Saqlandi, ilova o'rgandi");
+  document.querySelector("main").scrollTop = 0;
 }
 
 // ---------- umumiy ----------
-const one = id => S.list.find(o => o.id === id);
-function done(t) { save(); render(); toast(t); }
+function done(t) { route = null; save(); render(); toast(t); }
 function render() {
-  const by = (...st) => S.list.filter(o => st.includes(o.st)).sort((a, b) => near(a) - near(b));
-  const W = "var(--res)", G = "var(--farm)";
-  put("offers", by("ochiq").map(o => row(o, W, `${near(o).toFixed(1)} km${baho(o.res)}`,
-    `<button class="btn small" onclick="order(${o.id})">Buyurtma: ${som(kg(o) * NARX)}</button>`)).join(""), "Hozir yem yo'q.");
-  put("orders", by("buyurtma", "yetkazildi", "baholandi").map(o =>
-    o.st === "buyurtma" ? row(o, W, "yo'lda kutilmoqda") :
-    o.st === "yetkazildi" ? row(o, G, "yetkazildi, sifati qanday?", `<button class="btn small" onclick="rate(${o.id},true)">Toza</button><button class="btn small ghost" style="color:var(--warn);border-color:var(--warn)" onclick="rate(${o.id},false)">Aralash</button>`) :
-    row(o, G, o.ok ? "qabul qilindi: toza ✓" : "qabul qilindi: aralash")).join(""), "Hali buyurtma yo'q.");
-  const names = { ochiq:"fermer kutilmoqda", buyurtma:"olib ketiladi", yetkazildi:"yetkazildi", baholandi:"" };
-  put("mine", S.list.filter(o => o.res === $("res").value).map(o => row(o, o.st === "ochiq" ? W : G,
-    o.st === "baholandi" ? (o.ok ? "fermer bahosi: toza ✓" : "fermer bahosi: aralash") : names[o.st])).join(""), "Hali e'lon yo'q.");
-  const t = trip();
-  put("route", t.map((o, i) => row(o, W, `${i + 1}-bekat · fermagacha ${near(o).toFixed(1)} km`)).join("") +
-    (t.length ? `<button class="btn" onclick="deliver()">Fermaga yetkazildi</button>` : ""), "Hali buyurtma yo'q. \"Fermer\" bo'limida yem buyurtma qiling.");
-  calc(); money(); drawMap();
+  calc(); pick(); pickRes(); money();
+  $("sumCard").classList.toggle("hide", !S.last);
+  if (S.last) $("acc").innerHTML = `<div class="sum"><span>O'rtacha xato, shu qatnovda</span><b>${S.last.before.toFixed(1)} kg</b></div><div class="sum"><span>O'rgangandan keyin</span><b>${S.last.after.toFixed(1)} kg</b></div><p class="note">Shu ${S.last.n} ta bekatning o'zida hisoblangan. Yangi kunda xato boshqacha bo'lishi mumkin.</p>`;
 }
 function tab(t) {
   ["f", "r", "y"].forEach(x => { $(x).classList.toggle("hide", x !== t); $("tab" + x).classList.toggle("on", x === t); });
-  document.querySelector("main").scrollTop = 0; render();
+  document.querySelector("main").scrollTop = 0; calc(); pick(); pickRes(); money();
 }
-function reset() { S = START(); save(); render(); toast("Namuna boshidan boshlandi"); }
+function reset() { S = START(); route = null; $("kepak").value = 1000; $("qop").value = 85000; $("cost").value = 200000; $("farm").value = "f0"; save(); render(); toast("Namuna boshidan boshlandi"); }
 let timer;
 function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on"); clearTimeout(timer); timer = setTimeout(() => e.classList.remove("on"), 2200); }
 RES.forEach(r => $("res").add(new Option(r.name, r.id)));
-tab("f");
-const fit = () => { map.invalidateSize(); map.fitBounds([FARM, ...RES].map(x => [x.lat, x.lng]), { padding:[22, 22] }); };
-window.addEventListener("load", fit);
-window.addEventListener("resize", fit);
+FARMS.forEach(f => $("farm").add(new Option(f.name, f.id)));
+render(); tab("f");
+const fit = () => { map.invalidateSize(); map.fitBounds([...FARMS, ...RES].map(x => [x.lat, x.lng]), { padding:[14, 14] }); };
+window.addEventListener("load", fit); window.addEventListener("resize", fit);
 </script>
 </body>
 </html>

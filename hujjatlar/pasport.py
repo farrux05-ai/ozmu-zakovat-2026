@@ -5,27 +5,26 @@ DATA = {'nomi': 'Qoldiq',
  'muammo': "Fermer yemga har oy pul to'laydi, shaharda esa yemga yaraydigan ovqat qoldig'i tanish orqali, hisobsiz ketadi.",
  'mvp_havola': 'https://farrux05-ai.github.io/ozmu-zakovat-2026/mvp/',
  'test_akkaunt': 'kerak emas',
- 'ssenariy': [{'qiladi': 'Fermer oyiga olgan kepagi va qop narxini yozadi', 'oladi': 'Kepak va qoldiq xarajatining taxminiy farqi'},
-              {'qiladi': 'Restoran idish soni va hajmini kiritadi, plastik va salfetka ajratilganini belgilaydi',
-               'oladi': "E'lon fermerga narxi va masofasi bilan ko'rinadi"},
-              {'qiladi': "Fermer o'ziga mos qoldiqni buyurtma qiladi", 'oladi': 'Yem yetkazib beriladigan buyurtma'},
-              {'qiladi': "Biz buyurtmalarni bitta qatnovga yig'amiz", 'oladi': "Yo'l tartibi, yuk kg va qatnov oqlanish hisobi"},
-              {'qiladi': 'Fermer kelgan yemni "Toza" yoki "Aralash" deb baholaydi', 'oladi': 'Restoran sifat bahosi, keyingi tanlov uchun'}],
- 'ishlaydi': "Kepak bilan solishtirish, e'lon berish, buyurtma, xarita va yo'l, qatnov oqlanish hisobi, sifat bahosi. Ro'yxatdan o'tmasdan, telefonda va "
-             'kompyuterda ochiladi.',
- 'taqlid': "Restoran va ferma namuna nuqtalar. Ma'lumot faqat shu brauzerda saqlanadi, server yo'q: uch rol bitta ekranda ko'rsatiladi. Haqiqiy yetkazish, "
-           "xabar va to'lov yo'q. Taxminlar: 800 so'm/kg, qatnov 60 000 so'm, 1 l ≈ 1 kg (faraz); idishning yarmi ovqat, 1 kg kepak o'rniga 2,9 kg qoldiq "
-           "(suhbatdoshlar gapidan, o'lchov emas). Yo'l chizig'i to'g'ri chiziq, ko'cha bo'yicha emas.",
- 'keyin': "Bir haftalik haqiqiy sinov (kanvas, 8-bo'lim): yetkazish xarajati va nisbatni o'lchash. Tasdiqlansa, umumiy server va Telegram orqali xabar.",
- 'tekshirish': [{'harakat': 'Havolani oching ("1. Fermer"). 1000 kg va 85 000 so\'m bilan "Farqi, oyiga" 1 080 000 so\'m ko\'rinadi.'},
-                {'harakat': '"Bugungi yem" da birinchi qoldiqni buyurtma qiling, "3. Yetkazish" ni oching: 30 kg yukda qatnov "Oqlanmaydi".'},
-                {'harakat': '"1. Fermer" ga qaytib qolgan ikkitasini ham buyurtma qiling. "3. Yetkazish" da 100 kg, "Oqlanadi".'},
-                {'harakat': '"Fermaga yetkazildi" ni bosing, "1. Fermer" da "Toza" deb baholang.'},
-                {'harakat': '"2. Restoran" da katakchani belgilab, "Tayyor, olib keting" ni bosing: yangi e\'lon fermerda chiqadi. Qaytadan boshlash: pastdagi '
-                            '"Namunani boshidan boshlash".'}],
+ 'ssenariy': [{'qiladi': 'Fermer oyiga olgan kepagi va qop narxini yozadi', 'oladi': 'Kepak va qoldiq xarajati, haftalik buyurtma summasi'},
+              {'qiladi': "Fermer haftalik yemga oldindan to'laydi (namuna)", 'oladi': 'Yig\'ilgan pul qatnovni qoplasa, "Hafta ochiladi"'},
+              {'qiladi': 'Restoran idish soni va hajmini kiritadi, plastik ajratilganini belgilaydi', 'oladi': 'Qatnovga kirish, taxminiy kilosi'},
+              {'qiladi': 'Biz "Yo\'lni hisoblash" ni bosamiz', 'oladi': "Kerakli restoranlar, yuk bashorati va yo'l tartibi"},
+              {'qiladi': 'Haydovchi har bekatda kilo yozadi', 'oladi': "Ilova o'rganadi: keyingi bashorat shu restoranga moslanadi"}],
+ 'ishlaydi': "Kepak bilan solishtirish, haftalik buyurtma, hafta ochilish hisobi, restoran e'loni, yo'l tuzish, kilo bashorati va o'rganish. Ro'yxatdan "
+             "o'tmasdan, telefonda va kompyuterda ochiladi.",
+ 'taqlid': "Restoran va fermalar namuna. Ma'lumot faqat shu brauzerda, server yo'q: uch rol bitta ekranda. Haqiqiy to'lov, yetkazish va xabar yo'q. Taxminlar: "
+           "800 so'm/kg, qatnov 200 000 so'm, 1 l ≈ 1 kg (faraz); idishning yarmi ovqat, 1 kg kepak o'rniga 2,9 kg qoldiq (suhbatdoshlar gapidan, o'lchov "
+           'emas). "Namuna kilolar" o\'ylab topilgan, o\'rganishni ko\'rsatish uchun. Masofa to\'g\'ri chiziq bo\'yicha. Sifat bahosi hali yo\'q.',
+ 'keyin': "Bir haftalik haqiqiy sinov (kanvas, 8-bo'lim). Tasdiqlansa: server, ko'cha bo'yicha yo'l, sifat bahosi, haydovchi ilovasi.",
+ 'tekshirish': [{'harakat': 'Havolani oching ("1. Fermer"). Pastda "Hafta ochilmaydi: kuniga yana 56 kg buyurtma kerak".'},
+                {'harakat': '"Oldindan to\'lash (namuna)" ni bosing: 3 fermer, 291 kg/kun, "Hafta ochiladi".'},
+                {'harakat': '"3. Qatnov" → "Yo\'lni hisoblash": 15 restorandan 9 tasi tanlanadi, ≈ 310 kg, yo\'l xaritada chiziladi.'},
+                {'harakat': '"Kilolarni namuna bilan to\'ldirish" → "Qatnov tugadi": o\'rtacha xato 7.8 kg dan 5.2 kg ga tushadi (shu bekatlarning o\'zida).'},
+                {'harakat': '"2. Restoran" da o\'rganilgan kg/litr ko\'rinadi. Qaytadan: pastdagi "Namunani boshidan boshlash".'}],
  'vositalar': 'HTML, CSS, JavaScript; Leaflet xaritasi; GitHub Pages; Git',
  'si': "Claude (Claude Code): kod, hujjat matnlari qoralamasi, tahlil, manba izlash. Suhbat audiolarini matnga o'girish: ElevenLabs, Google AI Studio va lokal "
-       "Ovozify-whisper-small-uz-v1 modeli (faster-whisper). MVP ichida SI yo'q. G'oya, suhbatlar va qarorlar jamoaniki.",
+       "Ovozify-whisper-small-uz-v1 modeli (faster-whisper). MVP ichida chatbot yoki tashqi SI xizmati yo'q: kilo bashorati har restoran bo'yicha o'rganadigan "
+       "oddiy statistik model (Bayes o'rtachasi), yo'l optimallashtirish algoritmi (eng yaqin qo'shni va 2-opt). G'oya, suhbatlar va qarorlar jamoaniki.",
  'begona': "Leaflet 1.9.4 (BSD-2 litsenziyasi); xarita ma'lumoti © OpenStreetMap (ODbL). Kanvasdagi raqam: Sustainable Production and Consumption, 2022 "
            '(havolasi kanvasda).',
  'sinov': "Hali foydalanuvchiga ko'rsatilmagan. Reja: avval suhbatdosh fermerlarga havola yuboriladi, ular yordamsiz e'lon topib band qiladi, biz qayerda "
