@@ -15,7 +15,7 @@ Bitta fayl: `index.html`. Xarita: Leaflet + OpenStreetMap. Telegram ichida ochil
 | Restoran: idish soni va hajmi, tur, vaqt, rasm bilan e'lon; eng yaqin ferma masofasi | Ma'lumot brauzerda saqlanadi (`localStorage`), server yo'q |
 | Xarita: restoranlar (to'q sariq = ochiq e'lon), fermalar (yashil) | Restoran va fermalar **namuna** (haqiqiy korxonalar emas) |
 | Ferma: masofa bo'yicha e'lonlar, "Olib ketaman", "Qabul: toza / aralash" → reyting | Restoranga xabar yuborish, Telegram bot |
-| Idish 20/30/40 l, kg qabulda tarozidan qo'lda yoziladi | Litrdan kg taxmin qilinmaydi: og'irlik ichidagiga qarab o'zgaradi |
+| Idish 20/30/40 l, taxminiy kg; fermer tortsa aniq kg yoziladi (ixtiyoriy) | Kg **taxmin**: idishning yarmi ovqat (intervyu), 1 l ≈ 1 kg (faraz). O'lchov emas |
 
 ## Keyingi qadamlar
 1. Telegram bot (@BotFather) va Mini App tugmasi.

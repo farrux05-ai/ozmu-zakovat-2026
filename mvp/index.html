@@ -78,13 +78,13 @@
         <div class="chips" id="types"></div>
         <label>Idish rasmi (ixtiyoriy)</label>
         <input id="photo" type="file" accept="image/*" capture="environment">
-        <p class="note">Idishning og'irligi ichidagiga qarab o'zgaradi, shuning uchun kg e'londa emas, olib ketishda tarozida yoziladi.</p>
+        <p class="note">Idishning og'irligi ichidagiga qarab o'zgaradi: ilova taxminiy kg ko'rsatadi, fermer tortsa aniq kg yoziladi.</p>
         <button class="btn" onclick="publish()">E'lon qilish</button>
       </div>
       <div class="card">
         <h2>Bu oy</h2>
         <div class="kpi">
-          <div><b id="kKg">0</b><span>kg tortib olindi</span></div>
+          <div><b id="kKg">0</b><span>kg olib ketildi</span></div>
           <div><b id="kRate">–</b><span>sifat reytingi</span></div>
         </div>
         <p class="note" id="formula"></p>
@@ -99,7 +99,7 @@
         <label>Ferma</label>
         <select id="farmSel" onchange="renderFarm()"></select>
         <div class="kpi" style="margin-top:10px">
-          <div><b id="fAvail">0</b><span>litrlik idishlar, 15 km ichida</span></div>
+          <div><b id="fAvail">0</b><span>kg (taxminiy), 15 km ichida</span></div>
           <div><b id="fTaken">0</b><span>kg olindi (bu oy)</span></div>
         </div>
       </div>
@@ -111,9 +111,11 @@
 
 <script>
 // ---------- sozlamalar (manbali yoki aniq belgilangan) ----------
-// Idishlar 20/30/40 l. Litr kg ga o'girilmaydi: og'irlik ichidagiga bog'liq, olib ketishda tortiladi (o.kg).
-const litr = o => o.buckets * o.size;
-const jamiKg = list => list.reduce((s, o) => s + (o.kg || 0), 0);
+// Idishlar 20/30/40 l. Kg TAXMINIY: idishning yarmi ovqat (intervyu), 1 l ≈ 1 kg (faraz). Og'irlik ichidagiga
+// qarab o'zgaradi, fermer tortsa aniq kg (o.kg) taxmin o'rnini oladi.
+const OVQAT_ULUSHI = 0.5, KG_L = 1;
+const taxKg = o => o.buckets * o.size * OVQAT_ULUSHI * KG_L;
+const jamiKg = list => list.reduce((s, o) => s + (o.kg || taxKg(o)), 0);
 const TYPES = ["Sabzavot po'sti", "Meva po'sti", "Non", "Pishgan ovqat qoldig'i"];
 
 // ---------- NAMUNA ma'lumot (haqiqiy korxonalar emas) ----------
@@ -168,9 +170,9 @@ function drawMap(focus) {
     .bindPopup(`<b>${f.name}</b><br>lichinka fermasi`).addTo(layer));
   RES.forEach(r => {
     const open = S.offers.filter(o => o.res === r.id && o.status === "ochiq");
-    const l = open.reduce((s, o) => s + litr(o), 0);
+    const l = open.reduce((s, o) => s + taxKg(o), 0);
     L.marker([r.lat, r.lng], { icon:icon(open.length ? "var(--res)" : "#B9C1BB", open.length ? 20 : 14) })
-      .bindPopup(`<b>${r.name}</b><br>${open.length ? l + " l idishda tayyor" : "hozir e'lon yo'q"}<br>reyting: ${rating(r.id)}`)
+      .bindPopup(`<b>${r.name}</b><br>${open.length ? "≈ " + l + " kg tayyor" : "hozir e'lon yo'q"}<br>reyting: ${rating(r.id)}`)
       .addTo(layer);
   });
   if (focus) map.setView([focus.lat, focus.lng], 11);
@@ -200,14 +202,14 @@ function calc() {
   document.getElementById("kKg").textContent = fmt(kg);
   document.getElementById("kRate").textContent = rating(id);
   document.getElementById("formula").textContent =
-    `Faqat tarozida tortilgan kg hisoblanadi.`;
+    `Taxmin: idishning yarmi ovqat, 1 l ≈ 1 kg. Tortilgan bo'lsa, aniq kg olinadi.`;
 }
 function pickRes() {
   const r = resById(resSel.value); drawMap(r); calc();
   const mine = S.offers.filter(o => o.res === r.id).slice().reverse();
   document.getElementById("myOffers").innerHTML = mine.length ? mine.map(o => `
     <div class="offer" style="margin-bottom:8px"><span class="dot" style="background:${o.status === "ochiq" ? "var(--res)" : "var(--farm)"}"></span>
-      <div class="t"><b>${o.buckets} ta ${o.size} l idish${o.kg ? ` · ${o.kg} kg` : ""}</b>
+      <div class="t"><b>${o.buckets} ta ${o.size} l idish${o.kg ? ` · ${o.kg} kg` : ` · ≈ ${taxKg(o)} kg`}</b>
       <small>${o.slot} · ${o.status === "ochiq" ? "ferma kutilmoqda" : o.status === "band" ? farmById(o.farm).name + " olib ketadi" : "olib ketildi ✓"}</small></div></div>`).join("")
     : `<p class="note">Hali e'lon yo'q.</p>`;
 }
@@ -230,17 +232,17 @@ function renderFarm() {
   const list = S.offers.filter(o => o.status !== "olindi")
     .map(o => ({ o, r:resById(o.res), d:km(f, resById(o.res)) })).sort((a, b) => a.d - b.d);
   document.getElementById("fAvail").textContent =
-    fmt(list.filter(x => x.d <= 15 && x.o.status === "ochiq").reduce((s, x) => s + litr(x.o), 0));
+    fmt(list.filter(x => x.d <= 15 && x.o.status === "ochiq").reduce((s, x) => s + taxKg(x.o), 0));
   document.getElementById("fTaken").textContent =
     fmt(jamiKg(S.offers.filter(o => o.farm === f.id && o.status === "olindi")));
   document.getElementById("offers").innerHTML = list.length ? list.map(({ o, r, d }) => `
     <div class="offer" style="margin-bottom:12px"><span class="dot"></span>
       <div class="t"><b>${r.name}</b>
-        <small>${d.toFixed(1)} km · ${o.buckets} ta ${o.size} l idish · ${o.slot}</small><br>
+        <small>${d.toFixed(1)} km · ${o.buckets} ta ${o.size} l idish ≈ ${taxKg(o)} kg · ${o.slot}</small><br>
         ${o.types.map(t => `<span class="tag">${t}</span>`).join("")}<span class="tag ${rating(r.id) === "100%" ? "ok" : ""}">reyting ${rating(r.id)}</span>
         <div class="row" style="margin-top:8px">${
           o.status === "ochiq" ? `<button class="btn small" onclick="take(${o.id})">Olib ketaman</button>`
-          : o.farm === f.id ? `<input id="kg${o.id}" type="number" min="1" placeholder="tarozi: kg" aria-label="Tortilgan kg">
+          : o.farm === f.id ? `<input id="kg${o.id}" type="number" min="1" placeholder="≈ ${taxKg(o)} kg" aria-label="Tortilgan kg">
                                <button class="btn small" onclick="rate(${o.id},'toza')">Qabul: toza</button>
                                <button class="btn small ghost" style="color:var(--warn);border-color:var(--warn)" onclick="rate(${o.id},'aralash')">Aralash</button>`
           : `<small>boshqa ferma oldi</small>`}</div>
@@ -252,8 +254,8 @@ function take(id) {
 }
 function rate(id, q) {
   const o = S.offers.find(x => x.id === id), kg = +document.getElementById("kg" + id).value;
-  if (!(kg > 0)) return toast("Avval tortilgan kg ni yozing");
-  o.kg = kg; o.status = "olindi"; (S.rated[o.res] = S.rated[o.res] || []).push(q); save();
+  if (kg > 0) o.kg = kg;
+  o.status = "olindi"; (S.rated[o.res] = S.rated[o.res] || []).push(q); save();
   toast(q === "toza" ? "Qabul qilindi: toza ✓" : "Aralash deb belgilandi. Namuna: restoranga xabar yuborilmaydi."); renderFarm();
 }
 
