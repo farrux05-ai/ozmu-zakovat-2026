@@ -108,8 +108,8 @@
 
 <script>
 // ---------- sozlamalar (manbali yoki aniq belgilangan) ----------
-const BUCKET_L = 25;              // idish hajmi, litr (28.11 intervyu, bitta to'yxona ofitsianti)
-const KG_PER_BUCKET = 20;         // "20 dan kam emas" (o'sha intervyu): taxmin, tortilmagan
+const BUCKET_L = 25;              // idish hajmi, litr: FARAZ, intervyu va tarozi bilan almashtiriladi
+const KG_PER_BUCKET = 20;         // FARAZ: tortilmagan
 const TYPES = ["Sabzavot po'sti", "Meva po'sti", "Non", "Guruch/makaron (pishmagan)"];
 
 // ---------- NAMUNA ma'lumot (haqiqiy korxonalar emas) ----------
@@ -196,7 +196,7 @@ function calc() {
   document.getElementById("kKg").textContent = fmt(kg);
   document.getElementById("kRate").textContent = rating(id);
   document.getElementById("formula").textContent =
-    `1 idish (${BUCKET_L} l) ≈ ${KG_PER_BUCKET} kg: bitta to'yxona ofitsiantining taxmini, tortilmagan.`;
+    `1 idish (${BUCKET_L} l) ≈ ${KG_PER_BUCKET} kg: faraz, tortilmagan.`;
 }
 function pickRes() {
   const r = resById(resSel.value); drawMap(r); calc();

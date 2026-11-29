@@ -26,9 +26,9 @@ DATA = {
         {"jurnal": 3, "kim": "Restoran ish boshqaruvchisi, Toshkent",
          "dedi": "Olib ketishda bir-ikki marta uzilish bo'lsa, restoran bunday hamkor bilan ishlamaydi.",
          "tushundik": "Uzilishsiz olib ketish hal qiluvchi shart."},
-        {"jurnal": 5, "kim": "To'yxona ofitsianti, Toshkent",
-         "dedi": "«Kamida 5 ta hisoblayvering, undan kam chiqmaydi lekin.»",
-         "tushundik": "Gap bir to'ydan chiqadigan 25 litrli idishlar haqida. Bitta odamning taxmini, tortilmagan."},
+        {"jurnal": 6, "kim": "Avval lichinka boqqan tadbirkor, Qo'qon",
+         "dedi": "«Yo'q, naborot, zo'r bo'ladi.»",
+         "tushundik": "Savol: to'yxona qoldig'i (yog', go'sht) lichinkaga zarar qilmaydimi. Chiqindi bilan boqqan odam yaroqli deydi, lekin bu o'lchov emas. Plastik va salafan ajratilishi kerak."},
         # 29.11: boqadiganlar suhbatidan insaytlar shu yerga qo'shiladi (mikro-auditoriya).
         # {"jurnal": 1, "kim": "...", "dedi": "\"jurnaldagi so'zma-so'z iqtibos\"", "tushundik": "..."},
     ],
