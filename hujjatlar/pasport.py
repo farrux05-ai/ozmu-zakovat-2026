@@ -1,5 +1,5 @@
 # MVP-layt pasporti (Shablon 3). 1–2 bet. Muddatdan keyin MVP o'zgartirilmaydi.
-DATA = {'nomi': 'Qoldiq',
+DATA = {'nomi': 'Yemish',
  'turi': 'Ishlaydigan prototip (telefon brauzerida ochiladigan veb-ilova)',
  'kim_uchun': "Toshkent shahriga yaqin tumanlarda lichinka boqib sotadigan, yemni sotib oladigan kichik fermer; yem manbai: restoran va to'yxona",
  'muammo': "Fermer yemga har oy pul to'laydi, shaharda esa yemga yaraydigan ovqat qoldig'i tanish orqali, hisobsiz ketadi.",
@@ -24,6 +24,6 @@ DATA = {'nomi': 'Qoldiq',
  'si': "Claude (Claude Code): kod, hujjat matnlari qoralamasi, tahlil, manba izlash. Suhbat audiolarini matnga o'girish: ElevenLabs, Google AI Studio va lokal "
        "Ovozify-whisper-small-uz-v1 modeli (faster-whisper). MVP ichida tashqi SI yo'q: kilo bashorati har restoran bo'yicha o'rganadigan statistik model "
        "(Bayes o'rtachasi), yo'l algoritmi 2-opt. G'oya, suhbatlar va qarorlar jamoaniki.",
- 'begona': 'Leaflet 1.9.4 (BSD-2); xarita © OpenStreetMap (ODbL). Kanvasdagi raqam manbasi kanvasda.',
+ 'begona': 'Leaflet 1.9.4 (BSD-2); xarita © OpenStreetMap (ODbL); Telegram Web App skripti. Kanvasdagi raqam manbasi kanvasda.',
  'sinov': "Hali foydalanuvchiga ko'rsatilmagan. Reja: avval suhbatdosh fermerlarga havola yuboriladi, ular yordamsiz haftalik yem buyurtma qilib ko'radi, biz "
           "qayerda to'xtaganini yozamiz. Muddati: sinov haftasining birinchi kuni."}

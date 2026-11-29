@@ -1,6 +1,6 @@
-# Qoldiq: MVP-layt
+# Yemish: MVP-layt
 
-Bir yo'nalishdagi lichinka fermerlari haftalik yemga birga oldindan to'laydi, restoranlarning saralangan qoldig'i bitta qatnovda yetkaziladi. Bitta fayl, ro'yxatdan o'tish kerak emas.
+Bir yo'nalishdagi lichinka fermerlari haftalik yemga birga oldindan to'laydi, restoranlarning saralangan qoldig'i bitta qatnovda yetkaziladi. Bitta fayl, ro'yxatdan o'tish kerak emas. Telegram ichida ochilsa, to'liq ekranga o'tadi; oddiy brauzerda ham xuddi shunday ishlaydi.
 
 Ochiq havola: https://farrux05-ai.github.io/ozmu-zakovat-2026/mvp/
 

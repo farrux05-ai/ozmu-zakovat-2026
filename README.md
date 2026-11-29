@@ -13,8 +13,8 @@ Bu yerda sprintning birinchi kunidan (27-noyabr 2026) boshlab ish tarixi saqlana
 ## Nega bu muammo
 Jamoamiz a'zosi ofitsiant bo'lib ishlagan va qolgan ovqatni tashlashga majbur bo'lgan. Buni jamoa bo'lib muammo sifatida ko'rdik va izlandik: **bu kimga kerak?** Qoldiqni mol-qo'yga berish mumkin, lekin suhbatlarda bildikki, bu yo'l allaqachon bor: tanish orqali bepul ketadi. Lichinka boqadigan fermer esa yemga har oy pul to'laydi, shuning uchun uni tanladik. Keyin suhbatlar yechimni ham o'zgartirdi: yolg'iz fermerga yetkazish qimmat bo'lishi mumkin ekan, shunda jamlangan qatnovga keldik.
 
-## Yechim
-Bir yo'nalishdagi fermerlar haftalik yemga birga buyurtma berib, oldindan to'laydi. Yig'ilgan pul qatnovni qoplasagina hafta ochiladi. Yollangan mashina saralangan qoldiqni restoranlardan bitta qatnovda yig'ib, fermerlarga tarqatadi.
+## Yechim: Yemish
+**Restorandan fermaga yem.** Bir yo'nalishdagi fermerlar haftalik yemga birga buyurtma berib, oldindan to'laydi. Yig'ilgan pul qatnovni qoplasagina hafta ochiladi. Yollangan mashina saralangan qoldiqni restoranlardan bitta qatnovda yig'ib, fermerlarga tarqatadi.
 
 **Asosiy xavf:** kamida 3 ta fermer oldindan to'laydimi va shu pul qatnovni qoplaydimi. Hali sinalmagan, reja kanvasning 8-bo'limida.
 

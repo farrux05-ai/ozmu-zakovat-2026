@@ -3,9 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Qoldiq · restoran qoldig'idan fermer yemi</title>
+<title>Yemish · restorandan fermaga yem</title>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Telegram Mini App: async, yuklanmasa yoki oddiy brauzerda bo'lsa sahifa o'zgarmaydi -->
+<script async src="https://telegram.org/js/telegram-web-app.js" onload="telegramda()"></script>
+<script>
+function telegramda() {
+  const t = window.Telegram && Telegram.WebApp;
+  if (!t || !t.initData) return;
+  try { t.ready(); t.expand(); t.setHeaderColor && t.setHeaderColor("#ffffff"); t.disableVerticalSwipes && t.disableVerticalSwipes(); } catch (e) {}
+}
+</script>
 <style>
   :root { --bg:#F6F7F4; --card:#fff; --ink:#1D2A22; --mute:#6B776F; --line:#E2E6E0;
           --res:#E07A2E; --farm:#2F8F5B; --acc:#2F8F5B; --warn:#C7442F; }
@@ -53,8 +62,8 @@
 <body>
 <div id="app">
   <header>
-    <div class="logo">Q</div>
-    <div><h1>Qoldiq</h1><p>restoran qoldig'idan fermer yemi</p></div>
+    <div class="logo">Y</div>
+    <div><h1>Yemish</h1><p>restorandan fermaga yem</p></div>
     <span class="demo">namuna ma'lumot</span>
   </header>
   <div class="tabs">

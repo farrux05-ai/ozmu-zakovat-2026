@@ -2,7 +2,7 @@
 # Hajm: ~2 bet A4 (ko'pi bilan +20%). `python3 build.py kanvas` bet sonini ko'rsatadi.
 # Raqam va manbalar faqat haqiqiy: manba havolasi ishlashi kerak. Intervyu insaytlari jurnaldan olinadi.
 DATA = {
-    "loyiha": "Qoldiq",        # loyiha nomi (sarlavhada katta chiqadi)
+    "loyiha": "Yemish",        # loyiha nomi (sarlavhada katta chiqadi)
     "yonalish": "5-yo'nalish. Oziq-ovqat va qishloq xo'jaligi",
     "vazifa": "Restoran ovqat qoldig'ini lichinka boqadigan kichik fermerga yem qilib yetkazish (muammoni jamoa tanlagan)",        # vazifa raqami va nomi
 
@@ -47,7 +47,7 @@ DATA = {
     "natija": "4 fermerdan 3 tasi to'ladi; qatnov yig'ilgan puldan oshmadi; 1 kg kepak o'rnini 3 kg gacha qoldiq bosdi.",
 
     # Shakl maydoni "Yechim bir jumlada", 200 belgigacha (kanvasda chiqmaydi)
-    "forma_jumla": "Qoldiq: lichinka fermerlari haftalik yemga birga oldindan to'laydi, biz restoranlarning saralangan ovqat qoldig'ini bitta jamlangan qatnovda yetkazamiz.",
+    "forma_jumla": "Yemish: lichinka fermerlari haftalik yemga birga oldindan to'laydi, biz restoranlarning saralangan ovqat qoldig'ini bitta jamlangan qatnovda yetkazamiz.",
 
     # Har raqamning asosi (PDF'da chiqmaydi, tekshir.py o'qiydi). maydon = raqam yozilgan kalit.
     # manba: URL (ochildi sanasi bilan) | "jurnal:N" | "hisob: formula" | "faraz" (muammo/raqamda taqiqlangan)
