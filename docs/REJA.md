@@ -51,4 +51,11 @@ Faqat shakldagi xatoni "Javobni tahrirlash" bilan tuzatish. Fayllarga tegilmaydi
 - Mavjud startap matni/kodi ko'chirilmagan
 
 ## Muammo tanlash (admin, 28-noyabr: alohida vazifa yo'q, muammoni o'zimiz topamiz)
-Qoidalar 3-band: jamoa yo'nalish doirasida **o'z g'oyasini** ishlab chiqadi. Zaxira g'oya tanlangan (2-yo'nalish).
+Qoidalar 3-band: jamoa yo'nalish doirasida **o'z g'oyasini** ishlab chiqadi. Tanlandi: **5-yo'nalish**, restoran qoldig'idan fermer yemi.
+
+## Holat (29-noyabr)
+- [x] 7 ta suhbat, jurnal (3 tasi lichinka boqqan yoki boqadigan odam)
+- [x] Kanvas, pasport, MVP (C variant: haftalik jamlangan qatnov), ochiq havola
+- [ ] MVP'ni fermerga ko'rsatish (javob kelsa, pasport 7-bo'limi)
+- [ ] Video
+- [ ] Shaklni topshirish: 30-noyabr, mo'ljal 20:00, oxirgi muddat 23:59

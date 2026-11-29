@@ -1,5 +1,7 @@
 # B variant: talabalar ijarasi (vazifa berilmasa)
 
+> **29-noyabr: TANLANMAGAN.** Tarix uchun saqlangan. Amaldagi yechim: `README.md`.
+
 **Qachon ishlatiladi:** admin vazifalar ro'yxatini bermasa yoki ro'yxatda mos vazifa bo'lmasa. Qoidalar 3-band: jamoa yo'nalish doirasida o'z g'oyasini ishlab chiqadi.
 **Yo'nalish:** 2. Raqamli davlat, huquq va adolat.
 **Holat:** gipoteza. Intervyular tasdiqlamaguncha hech narsa "dalil" emas.

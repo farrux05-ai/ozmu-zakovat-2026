@@ -133,8 +133,9 @@ const FARMS = [["A",41.2060,69.1480],["B",41.1850,69.1200],["C",41.1620,69.0950]
   .map((x, i) => ({ id:"f" + i, name:`Namuna ferma ${x[0]}`, lat:x[1], lng:x[2] }));
 const START = () => ({ pay:{ f1:97, f2:97 },
   day:Object.fromEntries(RES.map((r, i) => [r.id, { n:[2,3,2][i % 3], l:[30,20,40][i % 3], on:true }])), hist:{}, last:null });
-let S = JSON.parse(localStorage.getItem("qoldiq4") || "null") || START(), route = null;
-const save = () => localStorage.setItem("qoldiq4", JSON.stringify(S));
+let S = START(), route = null;
+try { S = JSON.parse(localStorage.getItem("qoldiq4")) || S; } catch (e) {}
+const save = () => { try { localStorage.setItem("qoldiq4", JSON.stringify(S)); } catch (e) {} };
 
 const $ = id => document.getElementById(id);
 const som = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, " ") + " so'm";
@@ -176,10 +177,12 @@ function plan() {
 }
 
 // ---------- xarita ----------
-const map = L.map("map", { zoomControl:false }).setView([41.25, 69.20], 10);
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:18, attribution:"© OpenStreetMap" }).addTo(map);
-const layer = L.layerGroup().addTo(map);
+const map = window.L && L.map("map", { zoomControl:false }).setView([41.25, 69.20], 10);
+if (map) L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom:18, attribution:"© OpenStreetMap" }).addTo(map);
+const layer = map && L.layerGroup().addTo(map);
+if (!map) $("map").style.display = "none";
 function drawMap() {
+  if (!map) return;
   layer.clearLayers();
   if (route) L.polyline(route.path.map(x => [x.lat, x.lng]), { color:"#2F8F5B", weight:4 }).addTo(layer);
   [...RES, ...FARMS].forEach(x => {
@@ -202,13 +205,15 @@ function pay() {
   done(S.pay[id] ? "To'lov belgilandi (namuna)" : "Buyurtma bekor qilindi");
 }
 const need = () => sum(Object.values(S.pay), x => x), cost = () => Math.max(0, +$("cost").value || 0);
-const open = () => need() > 0 && need() * NARX >= cost();
+const open = () => cost() > 0 && need() > 0 && need() * NARX >= cost();
 function money() {
   const w = need();
   $("mN").textContent = `${Object.keys(S.pay).length} ta · ${w} kg/kun`; $("mIn").textContent = som(w * NARX); $("mOne").textContent = w ? som(cost() / w) : "–";
   $("mV").className = "verdict" + (open() ? "" : " bad");
-  $("mV").textContent = open() ? "Hafta ochiladi: pul qatnovni qoplaydi" : `Hafta ochilmaydi: kuniga yana ${Math.max(1, Math.ceil(cost() / NARX) - w)} kg buyurtma kerak`;
-  if (!open()) route = null; showPlan(); drawMap();
+  $("mV").textContent = open() ? "Hafta ochiladi: pul qatnovni qoplaydi" : !cost() ? "Avval qatnov xarajatini yozing" : `Hafta ochilmaydi: kuniga yana ${Math.max(1, Math.ceil(cost() / NARX) - w)} kg buyurtma kerak`;
+  if (!open()) route = null;
+  if (!route || !document.querySelector("#plan .step")) showPlan();
+  drawMap();
 }
 
 // ---------- 2. restoran ----------
@@ -249,6 +254,8 @@ function sample() { route.use.forEach(r => { const i = RES.indexOf(r); $("w_" + 
 function finish() {
   const got = route.use.map(r => ({ r, w:+$("w_" + r.id).value })).filter(x => x.w > 0);
   if (!got.length) return toast("Kamida bitta bekatda kg yozing");
+  const bad = got.find(x => x.w > S.day[x.r.id].n * S.day[x.r.id].l * 1.5);
+  if (bad) return toast(`${bad.w} kg bu idishlarga sig'maydi, tekshiring`);
   const before = sum(got, x => Math.abs(predict(x.r) - x.w)) / got.length;
   got.forEach(x => (S.hist[x.r.id] = S.hist[x.r.id] || []).push(x.w / (S.day[x.r.id].n * S.day[x.r.id].l)));
   const after = sum(got, x => Math.abs(predict(x.r) - x.w)) / got.length;
@@ -273,7 +280,7 @@ function toast(t) { const e = $("toast"); e.textContent = t; e.classList.add("on
 RES.forEach(r => $("res").add(new Option(r.name, r.id)));
 FARMS.forEach(f => $("farm").add(new Option(f.name, f.id)));
 render(); tab("f");
-const fit = () => { map.invalidateSize(); map.fitBounds([...FARMS, ...RES].map(x => [x.lat, x.lng]), { padding:[14, 14] }); };
+const fit = () => { if (!map) return; map.invalidateSize(); map.fitBounds([...FARMS, ...RES].map(x => [x.lat, x.lng]), { padding:[14, 14] }); };
 window.addEventListener("load", fit); window.addEventListener("resize", fit);
 </script>
 </body>

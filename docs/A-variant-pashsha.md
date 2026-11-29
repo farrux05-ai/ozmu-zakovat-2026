@@ -1,5 +1,7 @@
 # A variant: restoran oshxona chiqindisi → qora askar pashshasi lichinkasi → parranda va baliq ozuqasi
 
+> **29-noyabr: ESKIRGAN.** Bu boshlang'ich tadqiqot, tarix uchun saqlangan. Intervyulardan keyin model o'zgardi: mijoz fermer, haftalik jamlangan qatnov. Amaldagisi: `README.md`, `hujjatlar/kanvas.py`.
+
 > **OGOHLANTIRISH (28-noyabr): bu qoralama, dalil emas.** Faktlarning ko'pi qidiruv natijasining qisqa matnidan olingan, sahifalar ochib o'qilmagan. Kanvasga ko'chirishdan oldin har biri asl manbada tekshirilsin. Ma'lum xatolar:
 > - Tarif: 119 969,79 so'm/m³ **loyiha**, kuchga kirmagan. Amaldagisi manbada 89 977,57. MVP'dagi tejov hisobi loyiha tarifi bilan chiqadi.
 > - "To'lov maydon bo'yicha emas" deb tasdiqlanmagan: restoran uchun hisoblash tartibi topilmadi. Tejov intervyusiz da'vo qilinmaydi.
