@@ -21,11 +21,11 @@ DATA = {
     # 4. Intervyu insaytlari (kamida 3)
     "insaytlar": [
         {"jurnal": 5, "kim": "Lichinka boqib sotadi, 32 yosh, Toshkent viloyati",
-         "dedi": "Oziq-ovqat chiqindisini berib ko'rgan: «Natijalar yomon bo'lmagan.»",
+         "dedi": "«Pul to'lanmagan, ishxonamizning o'zi oziq-ovqat chiqindisidan berib ko'rganmiz. Natijalar yomon bo'lmagan.»",
          "tushundik": "Qoldiq yem bo'la oladi. Lekin eng qiyini ishchi kuchi dedi, yem narxini muammo demadi."},
         {"jurnal": 6, "kim": "Avval boqqan, 46 yosh, Farg'ona viloyati",
-         "dedi": "To'yxona qoldig'i zarar qilmaydimi? «Yo'q, naborot, zo'r bo'ladi.»",
-         "tushundik": "Plastik va salafan ajratilsa, aralash qoldiq ham yaraydi. Bu tajriba, o'lchov emas."},
+         "dedi": "«Lichinkani men otxodlar bilan boqqanman osnovnoy.»",
+         "tushundik": "Chiqindi bilan boqish amalda bo'lgan. Plastik va salafan ajratilishi shart."},
         {"jurnal": 7, "kim": "3 yil shug'ullangan, 38 yosh, Namangan viloyati",
          "dedi": "«Uni dostavka jarayoni eshagidan tushovi qimmat tushib ketadi.»",
          "tushundik": "Eng zaif joy yetkazish. Uni asosiy xavf qildik va birinchi bo'lib tekshiramiz."},
