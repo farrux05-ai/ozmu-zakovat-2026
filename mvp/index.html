@@ -252,6 +252,7 @@ function build() {
   const on = RES.filter(r => S.day[r.id].on), have = sum(on, predict), want = need() + spare(on);
   if (have < want) return toast(`Yuk yetmaydi: zaxirasi bilan ${want} kg kerak, ${have} kg bor`);
   route = plan(); showPlan(); drawMap();
+  if (map) map.fitBounds(route.path.map(x => [x.lat, x.lng]), { padding:[24, 24] });
 }
 function showPlan() {
   if (!open()) return $("plan").innerHTML = `<p class="note" style="margin:0">Hafta hali ochilmagan. "1. Fermer" da yana bitta fermer oldindan to'lasin.</p>`;
@@ -304,7 +305,7 @@ function done(t) { route = null; save(); render(); toast(t); }
 function render() {
   calc(); pick(); pickRes(); money();
   $("sumCard").classList.toggle("hide", !S.last);
-  if (S.last) $("acc").innerHTML = `<div class="sum"><span>O'rtacha xato, shu qatnovda</span><b>${S.last.before.toFixed(1)} kg</b></div><div class="sum"><span>O'rgangandan keyin</span><b>${S.last.after.toFixed(1)} kg</b></div><p class="note">Shu ${S.last.n} ta bekatning o'zida hisoblangan. Yangi kunda xato boshqacha bo'lishi mumkin.</p>`;
+  if (S.last) $("acc").innerHTML = `<div class="sum"><span>O'rtacha xato, shu qatnovda</span><b>${S.last.before.toFixed(1).replace(".", ",")} kg</b></div><div class="sum"><span>O'rgangandan keyin</span><b>${S.last.after.toFixed(1).replace(".", ",")} kg</b></div><p class="note">Shu ${S.last.n} ta bekatning o'zida hisoblangan. Yangi kunda xato boshqacha bo'lishi mumkin.</p>`;
 }
 function tab(t) {
   ["f", "r", "y"].forEach(x => { $(x).classList.toggle("hide", x !== t); $("tab" + x).classList.toggle("on", x === t); });

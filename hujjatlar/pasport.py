@@ -24,7 +24,8 @@ DATA = {'nomi': 'Yemish',
  'vositalar': 'HTML, CSS, JavaScript; Leaflet xaritasi; GitHub Pages; Git',
  'si': "Claude (Claude Code): kod, hujjat matnlari qoralamasi, tahlil, manba izlash. Suhbat audiolarini matnga o'girish: ElevenLabs, Google AI Studio va lokal "
        "Ovozify-whisper-small-uz-v1 modeli (faster-whisper). MVP'ning asosi SI emas, tashqi SI yo'q: qo'shimcha kilo bashorati statistik model (Bayes "
-       "o'rtachasi), yo'l algoritmi 2-opt. G'oya, suhbatlar va qarorlar jamoaniki.",
+       "o'rtachasi), yo'l algoritmi 2-opt. Video: animatsiya kodi Claude Code yordamida (HyperFrames), ovoz va yuzlar jamoaniki. G'oya, suhbatlar va qarorlar "
+       'jamoaniki.',
  'begona': 'Leaflet 1.9.4 (BSD-2); xarita © OpenStreetMap (ODbL); Telegram Web App skripti. Kanvasdagi raqam manbasi kanvasda.',
  'sinov': "Hali foydalanuvchiga ko'rsatilmagan. Reja: sinov haftasining birinchi kuni suhbatdosh fermerlar yordamsiz haftalik yem buyurtma qilib ko'radi, "
           "qayerda to'xtaganini yozamiz."}
