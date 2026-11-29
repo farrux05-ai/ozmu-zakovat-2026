@@ -1,5 +1,7 @@
 # Kilo bashorati: nega va qanday
 
+> Bu **qo'shimcha** vosita. Asosiy yechim: fermerlar birga oldindan to'laydi, yuk bitta qatnovga jamlanadi. Bashoratsiz ham ishlaydi: kilo taxminan 1 l ≈ 0,5 kg deb olinadi.
+
 ## Nega
 Bir xil idish har restoranda va har kuni har xil og'irlikda (jamoa tajribasi; suhbatda ham hajmni hech kim hisoblamasligi aytilgan). Kam yuk olinsa, oldindan to'lagan fermerga yem yetmaydi. Ortiqcha restoranga borilsa, qatnov qimmatlashadi. Bu kanvasdagi asosiy xavfning bir qismi.
 

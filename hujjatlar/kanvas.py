@@ -32,7 +32,7 @@ DATA = {
     ],
 
     # 5. Yechim
-    "yechim": "Bir yo'nalishdagi fermerlar haftalik yemga birga buyurtma berib, oldindan to'laydi. Pul qatnovni qoplasagina hafta ochiladi. Yollangan mashina restoranlardan plastiksiz qoldiqni bitta qatnovda yig'ib tarqatadi. Ilova har restoranning kilosini o'rganib, yukni bashorat qiladi va yo'l tuzadi. Tanish orqali olib ketishdan farqi: jadval, hisob va zaxira manba bor.",        # 4–6 gap
+    "yechim": "Bir yo'nalishdagi fermerlar haftalik yemga birga buyurtma berib, oldindan to'laydi. Pul qatnovni qoplasagina hafta ochiladi. Yollangan mashina restoranlardan plastiksiz qoldiqni bitta qatnovda yig'ib tarqatadi. Tanish orqali olib ketishdan farqi: jadval, hisob va zaxira manba bor. Ilova yo'l tuzadi, qo'shimcha ravishda har restoranning kilosini bashorat qiladi.",        # 4–6 gap
     "mvp_havola": "https://farrux05-ai.github.io/ozmu-zakovat-2026/mvp/",
 
     # 6. Biznes-model

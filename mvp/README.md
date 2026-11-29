@@ -8,10 +8,10 @@ Telegram Mini App (qo'shimcha): https://t.me/yemish_uzbot, pastdagi tugma. Bot x
 
 1. **Fermer:** kepak bilan solishtirish, haftalik buyurtma, "Hafta ochiladimi?".
 2. **Restoran:** idish soni va hajmi, plastik ajratilgani; shu restoran uchun o'rganilgan kg/litr.
-3. **Qatnov:** kerakli restoranlarni tanlab yo'l tuzadi, haydovchi kilo yozadi, ilova o'rganadi.
+3. **Qatnov:** kerakli restoranlarni tanlab yo'l tuzadi, haydovchi kilo yozadi.
 
 ## Hisoblash
-- **Kilo bashorati:** har restoran uchun kg/litr, Bayes o'rtachasi (boshlang'ich 0,5 ikkita kuzatuvga teng). Chatbot yoki tashqi SI yo'q. Zaxira: bashorat noaniqligi. Batafsil: `docs/bashorat.md`.
+- **Kilo bashorati (qo'shimcha):** har restoran uchun kg/litr, Bayes o'rtachasi (boshlang'ich 0,5 ikkita kuzatuvga teng). Chatbot yoki tashqi SI yo'q. Zaxira: bashorat noaniqligi. Batafsil: `docs/bashorat.md`.
 - **Yo'l:** eng yaqin qo'shni + 2-opt; yuk yetguncha eng ko'p yo'l tejaydigan restoran chiqariladi. Masofa to'g'ri chiziq bo'yicha.
 
 ## Taxminlar

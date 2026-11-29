@@ -57,6 +57,7 @@ function telegramda() {
   .verdict { border-radius:12px; padding:10px 12px; margin-top:10px; font-weight:700; background:#E6F3EB; color:var(--acc); } .verdict.bad { background:#FBEAE7; color:var(--warn); }
   .link { border:0; background:none; color:var(--mute); text-decoration:underline; font-size:13px; padding:8px; display:block; margin:0 auto; }
   .step { display:flex; gap:10px; align-items:center; padding:8px 0; border-bottom:1px solid var(--line); } .step > b { flex:none; width:24px; height:24px; border-radius:50%; background:var(--res); color:#fff; display:grid; place-items:center; font-size:12px; } .step.f > b { background:var(--farm); } .step .t { flex:1; } .step small { color:var(--mute); display:block; } .step input { width:84px; flex:none; }
+  summary { font-size:14px; color:var(--mute); cursor:pointer; } details[open] summary { margin-bottom:8px; }
 </style>
 </head>
 <body>
@@ -120,11 +121,11 @@ function telegramda() {
 
     <section id="y" class="hide">
       <div class="card"><h2>Bugungi qatnov</h2><div id="plan"></div></div>
-      <div class="card"><h2>Bashorat nega kerak?</h2>
+      <div class="card hide" id="sumCard"><h2>Qatnov yakuni</h2><div id="acc"></div></div>
+      <details class="card"><summary>Qo'shimcha: kilo bashorati qanday ishlaydi</summary>
         <p style="font-size:14px">Bir xil idish har restoranda har xil og'irlikda. Kam yuk olsak, <b>fermerga yem yetmaydi</b>; ko'p restoranga borsak, <b>qatnov qimmatlashadi</b>. Ilova har restoranni alohida o'rganib, yukka zaxirasi bilan yetadigan qisqaroq yo'lni tanlaydi.</p>
         <button class="btn ghost" onclick="simulate()">10 kunlik simulyatsiyani ko'rish</button>
-        <div id="sim"></div></div>
-      <div class="card hide" id="sumCard"><h2>Bashorat qanchalik to'g'ri chiqdi</h2><div id="acc"></div></div>
+        <div id="sim"></div></details>
     </section>
     <button class="link" onclick="reset()">Namunani boshidan boshlash</button>
   </main>
