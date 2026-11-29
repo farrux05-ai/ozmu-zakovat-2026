@@ -10,7 +10,8 @@ DATA = {'nomi': 'Yemish',
               {'qiladi': 'Restoran idish soni va hajmini kiritadi, plastik ajratilganini belgilaydi', 'oladi': 'Qatnovga kirish, taxminiy kilosi'},
               {'qiladi': 'Biz "Yo\'lni hisoblash" ni bosamiz', 'oladi': "Kerakli restoranlar, yuk bashorati va yo'l tartibi"},
               {'qiladi': 'Haydovchi har bekatda kilo yozadi', 'oladi': "Ilova o'rganadi: keyingi bashorat shu restoranga moslanadi"}],
- 'ishlaydi': "Kepak bilan solishtirish, haftalik buyurtma, hafta ochilish hisobi, restoran e'loni, yo'l tuzish, kilo bashorati. Ro'yxatdan o'tmasdan ochiladi.",
+ 'ishlaydi': "Kepak bilan solishtirish, haftalik buyurtma, hafta ochilish hisobi, restoran e'loni, yo'l tuzish, kilo bashorati. Ro'yxatdan o'tmasdan ochiladi. "
+             "Qo'shimcha: Telegram Mini App, t.me/yemish_uzbot (pastdagi tugma).",
  'taqlid': 'Restoran, fermalar va "namuna kilolar" o\'ylab topilgan. Server yo\'q: uch rol bitta brauzerda. To\'lov, yetkazish, xabar va sifat bahosi yo\'q. '
            "Taxminlar: 800 so'm/kg, qatnov 200 000 so'm, 1 l ≈ 1 kg (faraz); idishning yarmi ovqat, 1 kg kepak o'rniga 2,9 kg qoldiq (suhbatdoshlar gapidan). "
            "Masofa to'g'ri chiziq bo'yicha.",

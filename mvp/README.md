@@ -4,6 +4,8 @@ Bir yo'nalishdagi lichinka fermerlari haftalik yemga birga oldindan to'laydi, re
 
 Ochiq havola: https://farrux05-ai.github.io/ozmu-zakovat-2026/mvp/
 
+Telegram Mini App (qo'shimcha): https://t.me/yemish_uzbot, pastdagi tugma. Bot xabarlarga javob bermaydi.
+
 1. **Fermer:** kepak bilan solishtirish, haftalik buyurtma, "Hafta ochiladimi?".
 2. **Restoran:** idish soni va hajmi, plastik ajratilgani; shu restoran uchun o'rganilgan kg/litr.
 3. **Qatnov:** kerakli restoranlarni tanlab yo'l tuzadi, haydovchi kilo yozadi, ilova o'rganadi.
