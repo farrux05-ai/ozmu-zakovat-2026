@@ -36,7 +36,7 @@ DATA = {
 
     # 5. Yechim
     "yechim": "Qoldiq: Toshkentdagi restoranlardan saralangan ovqat qoldig'ini yig'ib, yaqin lichinka fermeriga har kuni tortib yetkazadigan xizmat. Restoran telefonda idish soni va vaqtni belgilaydi, plastik va salfetka ajratiladi. Fermer xaritada yaqin e'lonlarni ko'radi, oladiganini tanlaydi, qabulda sifatni \"toza\" yoki \"aralash\" deb baholaydi. Kepakdan farqi: narxi yetkazilgan kilogramm uchun va kepakdan arzon bo'lishi kerak. Tanish orqali olib ketishdan farqi: jadval, tarozi va sifat bahosi bor, bir manba to'xtasa boshqasi o'rnini bosadi.",        # 4–6 gap
-    "mvp_havola": "",
+    "mvp_havola": "https://farrux05-ai.github.io/ozmu-zakovat-2026/mvp/",
 
     # 6. Biznes-model
     "kim_tolaydi": "Lichinka boqadigan fermer. Restoran to'lamaydi.",
