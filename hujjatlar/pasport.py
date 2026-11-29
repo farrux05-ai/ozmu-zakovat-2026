@@ -22,8 +22,8 @@ DATA = {'nomi': 'Qoldiq',
                 {'harakat': 'Yuqorida "Ferma" ni bosing. Yaqin e\'lonlar masofasi bilan ro\'yxatda turadi.'},
                 {'harakat': 'Birinchi e\'londa "Olib ketaman" ni, keyin "Qabul: toza" ni bosing. "kg olindi" raqami oshadi.'}],
  'vositalar': 'HTML, CSS, JavaScript; Leaflet xaritasi; GitHub Pages; Git',
- 'si': "Claude (Claude Code): kod, hujjat matnlari qoralamasi, tahlil, manba izlash. Suhbat audiolarini matnga o'girish: ❓ (vosita nomi). MVP ichida SI yo'q. "
-       "G'oya, suhbatlar va qarorlar jamoaniki.",
+ 'si': "Claude (Claude Code): kod, hujjat matnlari qoralamasi, tahlil, manba izlash. Suhbat audiolarini matnga o'girish: ElevenLabs va boshqa nutqni matnga "
+       "o'girish vositalari. MVP ichida SI yo'q. G'oya, suhbatlar va qarorlar jamoaniki.",
  'begona': "Leaflet 1.9.4 (BSD-2 litsenziyasi); xarita ma'lumoti © OpenStreetMap (ODbL); Telegram Web App skripti. Kanvasdagi raqam: Sustainable Production "
            'and Consumption, 2022 (havolasi kanvasda).',
  'sinov': "Hali foydalanuvchiga ko'rsatilmagan. Reja: avval suhbatdosh fermerlarga havola yuboriladi, ular yordamsiz e'lon topib band qiladi, biz qayerda "
