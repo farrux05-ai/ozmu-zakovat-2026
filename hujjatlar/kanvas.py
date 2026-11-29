@@ -15,8 +15,8 @@ DATA = {
     "kim": "Lichinkani o'zi boqib sotadigan kichik fermer, yemni sotib oladi. Uch suhbatdosh (32, 38 va 46 yosh): hozir boqib sotayotgani bittasi. Oilaviy holati so'ralmagan.",
     "geografiya": "Toshkent shahriga yaqin tumanlar (Toshkent viloyati, Yangiyo'l yo'nalishi): qoldiq manbai shaharda, masofa qisqa.",
     "daromadi": "Kepakka oyiga taxminan 3,2–3,6 mln so'm ketadi (1 tonna, 25 kg lik qop 80–90 ming so'm). Lichinkani kilosi 35 ming so'mdan sotadi.",
-    "hozir": "Bug'doy kepagi sotib oladi. Biri ishxonasining oziq-ovqat chiqindisini ham berib ko'rgan.",
-    "soni": "Rasmiy statistika topilmadi. OLX'da jamoa sanaganida 4–5 ta sotuvchi chiqdi (29-noyabr). Bu eng quyi chegara: e'lon bermaydiganlar kirmaydi.",          # taxminiy son + qanday hisoblangani
+    "hozir": "Bug'doy kepagi sotib oladi. Yemni bir qatnovda kamida 200–300 kg qilib mashinada olib keladi. Ishxonasining oziq-ovqat chiqindisini ham berib ko'rgan.",
+    "soni": "Rasmiy statistika topilmadi. OLX'da jamoa sanaganida 4–5 ta sotuvchi chiqdi (29-noyabr). Faol fermer Toshkentda yana kamida 2 ta boqadiganni biladi. Bu eng quyi chegara.",          # taxminiy son + qanday hisoblangani
 
     # 4. Intervyu insaytlari (kamida 3)
     "insaytlar": [
@@ -45,7 +45,7 @@ DATA = {
     "bepul": "Restoran uchun bepul: foydasi uzilishsiz olib ketish. Xarajatni fermer to'lovi qoplaydi, grantga tayanmaymiz.",
 
     # 7–8. Xavf va tekshirish
-    "xavf": "Taxminimiz: saralangan qoldiqni fermerga yetkazish u o'rnini bosgan kepakdan arzon tushadi va fermer uni doimiy oladi. Lichinka bilan 3 yil shug'ullangan suhbatdosh buning aksini aytdi: yetkazish qimmat, doimiy oluvchi yo'q. U haq bo'lsa, g'oya ishlamaydi.",
+    "xavf": "Taxminimiz: saralangan qoldiqni fermerga yetkazish u o'rnini bosgan kepakdan arzon tushadi va fermer uni doimiy oladi. Lichinka bilan 3 yil shug'ullangan suhbatdosh buning aksini aytdi: yetkazish qimmat, doimiy oluvchi yo'q. Restoran boshqaruvchisi ham yetkazish oqlanmasligi mumkin dedi. Ular haq bo'lsa, g'oya ishlamaydi.",
     "qadam": "7 kun davomida 4 ta restorandan bitta fermerga (bitta idishni sinashga og'zaki rozi bo'lgan) har kuni qoldiq olib boramiz. Har idish tortiladi, yo'l va vaqt yoziladi. Fermer bir xil ikki partiyani boqadi: biriga kepak, biriga qoldiq, ketgan yem va chiqqan lichinka tortiladi. Byudjet: mashina va yoqilg'i $300, idish va tarozi $100, kepak $50, zaxira $50.",
     "natija": "Uchalasi bajarilsa: yetkazish 800 so'm/kg dan oshmadi; 1 kg kepak o'rnini 3 kg gacha qoldiq bosdi; fermer keyingi haftaga oldindan pul to'ladi.",
 
@@ -63,6 +63,8 @@ DATA = {
         {"maydon": "daromadi", "raqam": "1 25 80 90 35", "manba": "jurnal:5"},
         {"maydon": "daromadi", "raqam": "3,2 3,6", "manba": "hisob: 1000 kg / 25 kg x 80–90 ming so'm"},
         {"maydon": "soni", "raqam": "4 5 29", "manba": "hisob: sardor OLX'da sanagan, 29.11.2026"},
+        {"maydon": "hozir", "raqam": "200, 300", "manba": "jurnal:5"},
+        {"maydon": "soni", "raqam": "2", "manba": "jurnal:5"},
         {"maydon": "qancha", "raqam": "800", "manba": "faraz"},
         {"maydon": "qancha", "raqam": "5", "manba": "hisob: jurnal:7, 20 t qurt 100 t mahsulot yeydi = 5 kg/kg (bitta suhbatdosh gapi, o'lchov emas)"},
         {"maydon": "qancha", "raqam": "1,7", "manba": "jurnal:5"},
