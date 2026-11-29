@@ -25,5 +25,5 @@ DATA = {'nomi': 'Qoldiq',
        "Ovozify-whisper-small-uz-v1 modeli (faster-whisper). MVP ichida tashqi SI yo'q: kilo bashorati har restoran bo'yicha o'rganadigan statistik model "
        "(Bayes o'rtachasi), yo'l algoritmi 2-opt. G'oya, suhbatlar va qarorlar jamoaniki.",
  'begona': 'Leaflet 1.9.4 (BSD-2); xarita © OpenStreetMap (ODbL). Kanvasdagi raqam manbasi kanvasda.',
- 'sinov': "Hali foydalanuvchiga ko'rsatilmagan. Reja: avval suhbatdosh fermerlarga havola yuboriladi, ular yordamsiz e'lon topib band qiladi, biz qayerda "
-          "to'xtaganini yozamiz. Muddati: sinov haftasining birinchi kuni."}
+ 'sinov': "Hali foydalanuvchiga ko'rsatilmagan. Reja: avval suhbatdosh fermerlarga havola yuboriladi, ular yordamsiz haftalik yem buyurtma qilib ko'radi, biz "
+          "qayerda to'xtaganini yozamiz. Muddati: sinov haftasining birinchi kuni."}
