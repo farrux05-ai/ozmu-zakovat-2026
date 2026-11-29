@@ -12,10 +12,10 @@ Bitta fayl: `index.html`. Xarita: Leaflet + OpenStreetMap. Telegram ichida ochil
 ## Nima ishlaydi / nima taqlid
 | Ishlaydi | Taqlid (MVP) |
 |---|---|
-| Restoran: idish soni, tur, vaqt, rasm bilan e'lon; eng yaqin ferma masofasi | Ma'lumot brauzerda saqlanadi (`localStorage`), server yo'q |
+| Restoran: idish soni va hajmi, tur, vaqt, rasm bilan e'lon; eng yaqin ferma masofasi | Ma'lumot brauzerda saqlanadi (`localStorage`), server yo'q |
 | Xarita: restoranlar (to'q sariq = ochiq e'lon), fermalar (yashil) | Restoran va fermalar **namuna** (haqiqiy korxonalar emas) |
 | Ferma: masofa bo'yicha e'lonlar, "Olib ketaman", "Qabul: toza / aralash" → reyting | Restoranga xabar yuborish, Telegram bot |
-| Hajm hisobi: idishlar soni × 20 kg | 1 idish (25 l) ≈ 20 kg: **faraz**, tarozi bilan almashtiriladi |
+| Idish 20/30/40 l, kg qabulda tarozidan qo'lda yoziladi | Litrdan kg taxmin qilinmaydi: og'irlik ichidagiga qarab o'zgaradi |
 
 ## Keyingi qadamlar
 1. Telegram bot (@BotFather) va Mini App tugmasi.
