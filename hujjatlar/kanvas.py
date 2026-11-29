@@ -7,7 +7,7 @@ DATA = {
     "vazifa": "Restoran ovqat qoldig'ini lichinka boqadigan kichik fermerga yem qilib yetkazish (muammoni jamoa tanlagan)",        # vazifa raqami va nomi
 
     # 2. Muammo
-    "muammo": "Toshkent viloyatida qora askar pashshasi lichinkasini boqadigan kichik fermer yemga har oy pul to'laydi: suhbatdoshimiz oyiga taxminan 1 tonna bug'doy kepagi oladi. Shu payt Toshkent restoranlarida yemga yaraydigan ovqat qoldig'i tanish orqali, hisobsiz ketadi. Fermer uni doimiy, saralangan va tortilgan holda oladigan yo'lni suhbatlarda uchratmadik.",        # 3 gap: qanday muammo, kim uchun, qayerda
+    "muammo": "Toshkent viloyatida qora askar pashshasi lichinkasini boqadigan kichik fermer yemga har oy pul to'laydi: suhbatdoshimiz oyiga taxminan 1 tonna bug'doy kepagi oladi. Shu payt Toshkent restoranlarida yemga yaraydigan ovqat qoldig'i tanish orqali, hisobsiz ketadi. Fermer uni doimiy, saralangan va hisobli holda oladigan yo'lni suhbatlarda uchratmadik.",        # 3 gap: qanday muammo, kim uchun, qayerda
     "raqam": "O'zbekistonda o'rta kattalikdagi bitta restoran yiliga 10–23 tonna ovqat chiqindisi chiqaradi (kichigi 3–7, yirigi 20–30 tonna).",         # bitta mahalliy raqam
     "manba": "Food waste and its management in the foodservice sector of Uzbekistan, Sustainable Production and Consumption, 29-jild, 2022: https://doi.org/10.1016/j.spc.2021.09.018",         # ishlaydigan havola
 
@@ -35,12 +35,12 @@ DATA = {
     ],
 
     # 5. Yechim
-    "yechim": "Qoldiq: Toshkentdagi restoranlardan saralangan ovqat qoldig'ini yig'ib, yaqin lichinka fermeriga har kuni tortib yetkazadigan xizmat. Restoran telefonda idish soni va vaqtni belgilaydi, plastik va salfetka ajratiladi. Fermer xaritada yaqin e'lonlarni ko'radi, oladiganini tanlaydi, qabulda sifatni \"toza\" yoki \"aralash\" deb baholaydi. Kepakdan farqi: narxi yetkazilgan kilogramm uchun va kepakdan arzon bo'lishi kerak. Tanish orqali olib ketishdan farqi: jadval, tarozi va sifat bahosi bor, bir manba to'xtasa boshqasi o'rnini bosadi.",        # 4–6 gap
+    "yechim": "Qoldiq: Toshkentdagi restoranlardan saralangan ovqat qoldig'ini yig'ib, miqdorini taxminan hisoblab, yaqin lichinka fermeriga har kuni yetkazadigan xizmat. Restoran telefonda idish soni va vaqtni belgilaydi, plastik va salfetka ajratiladi. Fermer xaritada yaqin e'lonlarni ko'radi, oladiganini tanlaydi, qabulda sifatni \"toza\" yoki \"aralash\" deb baholaydi. Kepakdan farqi: narxi yetkazilgan kilogramm uchun va kepakdan arzon bo'lishi kerak. Tanish orqali olib ketishdan farqi: jadval, hisob va sifat bahosi bor, bir manba to'xtasa boshqasi o'rnini bosadi.",        # 4–6 gap
     "mvp_havola": "https://farrux05-ai.github.io/ozmu-zakovat-2026/mvp/",
 
     # 6. Biznes-model
     "kim_tolaydi": "Lichinka boqadigan fermer. Restoran to'lamaydi.",
-    "nima_uchun": "Saralangan, tortilgan va har kuni keladigan yem uchun, yetkazilgan kilogrammiga.",
+    "nima_uchun": "Saralangan, hisobli va har kuni keladigan yem uchun, yetkazilgan kilogrammiga.",
     "qancha": "Taxminiy narx 800 so'm/kg (faraz). Yuqori chegara: 5 kg qoldiq va 1,7 kg kepak bittadan kilo lichinka bersa, 1 kg kepak o'rniga 2,9 kg qoldiq ketadi, ya'ni narx 1 100 so'mdan oshmaydi. Bitta fermer: oyiga 2,9 t × 800 = 2,3 mln so'm, kepakka esa 3,2–3,6 mln. Bunga 4 ta o'rta restoran yetadi (biridan kuniga kamida 27 kg). Kunlik tushum 78 ming so'm: mashina shundan arzon bo'lsagina model ishlaydi, xarajati hali o'lchanmagan.",
     "bepul": "Restoran uchun bepul: foydasi uzilishsiz olib ketish. Xarajatni fermer to'lovi qoplaydi, grantga tayanmaymiz.",
 
@@ -50,7 +50,7 @@ DATA = {
     "natija": "Uchalasi bajarilsa: yetkazish 800 so'm/kg dan oshmadi; 1 kg kepak o'rnini 3 kg gacha qoldiq bosdi; fermer keyingi haftaga oldindan pul to'ladi.",
 
     # Shakl maydoni "Yechim bir jumlada", 200 belgigacha (kanvasda chiqmaydi)
-    "forma_jumla": "Qoldiq: restoranlarning saralangan ovqat qoldig'ini tortib, jadval bilan yaqin lichinka fermeriga kepakdan arzon yem sifatida yetkazib beradigan xizmat.",
+    "forma_jumla": "Qoldiq: restoranlarning saralangan ovqat qoldig'ini jadval bilan yaqin lichinka fermeriga kepakdan arzon yem sifatida yetkazib beradigan xizmat.",
 
     # Har raqamning asosi (PDF'da chiqmaydi, tekshir.py o'qiydi). maydon = raqam yozilgan kalit.
     # manba: URL (ochildi sanasi bilan) | "jurnal:N" | "hisob: formula" | "faraz" (muammo/raqamda taqiqlangan)
