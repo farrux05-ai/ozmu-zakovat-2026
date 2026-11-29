@@ -18,13 +18,14 @@ DATA = {'nomi': 'Yemish',
  'keyin': "Bir haftalik sinov (kanvas, 8-bo'lim), keyin server, ko'cha bo'yicha yo'l, sifat bahosi.",
  'tekshirish': [{'harakat': 'Havolani oching ("1. Fermer"). Pastda "Hafta ochilmaydi: kuniga yana 56 kg buyurtma kerak".'},
                 {'harakat': '"Oldindan to\'lash (namuna)" ni bosing: 3 fermer, 291 kg/kun, "Hafta ochiladi".'},
-                {'harakat': '"3. Qatnov" → "Yo\'lni hisoblash": 15 restorandan 9 tasi tanlanadi, ≈ 310 kg, yo\'l xaritada chiziladi.'},
-                {'harakat': '"Kilolarni namuna bilan to\'ldirish" → "Qatnov tugadi": o\'rtacha xato 7.8 kg dan 5.2 kg ga tushadi (shu bekatlarning o\'zida).'},
+                {'harakat': '"3. Qatnov" → "Yo\'lni hisoblash": 15 restorandan 10 tasi, ≈ 340 ± 27 kg (kerak 291), yo\'l xaritada.'},
+                {'harakat': '"Kilolarni namuna bilan to\'ldirish" → "Qatnov tugadi": o\'rtacha xato 8.3 kg dan 5.6 kg ga (shu bekatlarning o\'zida). "10 '
+                            'kunlik simulyatsiya": 8,2 → 4,1 kg (kilolar to\'qilgan).'},
                 {'harakat': '"2. Restoran" da o\'rganilgan kg/litr ko\'rinadi. Qaytadan: pastdagi "Namunani boshidan boshlash".'}],
  'vositalar': 'HTML, CSS, JavaScript; Leaflet xaritasi; GitHub Pages; Git',
  'si': "Claude (Claude Code): kod, hujjat matnlari qoralamasi, tahlil, manba izlash. Suhbat audiolarini matnga o'girish: ElevenLabs, Google AI Studio va lokal "
        "Ovozify-whisper-small-uz-v1 modeli (faster-whisper). MVP ichida tashqi SI yo'q: kilo bashorati har restoran bo'yicha o'rganadigan statistik model "
-       "(Bayes o'rtachasi), yo'l algoritmi 2-opt. G'oya, suhbatlar va qarorlar jamoaniki.",
+       "(Bayes o'rtachasi, zaxira bilan), yo'l algoritmi 2-opt. G'oya, suhbatlar va qarorlar jamoaniki.",
  'begona': 'Leaflet 1.9.4 (BSD-2); xarita © OpenStreetMap (ODbL); Telegram Web App skripti. Kanvasdagi raqam manbasi kanvasda.',
  'sinov': "Hali foydalanuvchiga ko'rsatilmagan. Reja: avval suhbatdosh fermerlarga havola yuboriladi, ular yordamsiz haftalik yem buyurtma qilib ko'radi, biz "
           "qayerda to'xtaganini yozamiz. Muddati: sinov haftasining birinchi kuni."}

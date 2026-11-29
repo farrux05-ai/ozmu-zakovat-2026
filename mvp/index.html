@@ -120,6 +120,10 @@ function telegramda() {
 
     <section id="y" class="hide">
       <div class="card"><h2>Bugungi qatnov</h2><div id="plan"></div></div>
+      <div class="card"><h2>Bashorat nega kerak?</h2>
+        <p style="font-size:14px">Bir xil idish har restoranda har xil og'irlikda. Kam yuk olsak, <b>fermerga yem yetmaydi</b>; ko'p restoranga borsak, <b>qatnov qimmatlashadi</b>. Ilova har restoranni alohida o'rganib, yukka zaxirasi bilan yetadigan qisqaroq yo'lni tanlaydi.</p>
+        <button class="btn ghost" onclick="simulate()">10 kunlik simulyatsiyani ko'rish</button>
+        <div id="sim"></div></div>
       <div class="card hide" id="sumCard"><h2>Bashorat qanchalik to'g'ri chiqdi</h2><div id="acc"></div></div>
     </section>
     <button class="link" onclick="reset()">Namunani boshidan boshlash</button>
@@ -158,6 +162,10 @@ function km(a, b) {                       // haversine, to'g'ri chiziq
 // ---------- kilo bashorati: har restoran uchun kg/litr o'rganiladi (Bayes o'rtachasi) ----------
 const coef = id => { const h = S.hist[id] || []; return (K0 * ISHONCH + sum(h, x => x)) / (ISHONCH + h.length); };
 const predict = r => Math.round(S.day[r.id].n * S.day[r.id].l * coef(r.id));
+// noaniqlik: kunlik tebranish (SIGMA, kg/litr, FARAZ) + hali yaxshi bilinmagan restoran; kuzatuv ko'paysa kamayadi
+const SIGMA = 0.1;
+const sd = r => S.day[r.id].n * S.day[r.id].l * SIGMA * Math.sqrt(1 + 1 / (ISHONCH + (S.hist[r.id] || []).length));
+const spare = list => Math.ceil(Math.sqrt(sum(list, r => sd(r) ** 2)));   // yuk yetmay qolmasligi uchun zaxira
 
 // ---------- yo'l: kerakli restoranlarni tanlash va tartiblash (eng yaqin qo'shni + 2-opt) ----------
 const len = p => p.slice(1).reduce((t, x, i) => t + km(p[i], x), 0);
@@ -176,13 +184,13 @@ function plan() {
   let use = [...ready], path = best(use, farms);
   for (;;) {                              // eng ko'p yo'l tejaydigan restoranni birma-bir chiqarish, yuk yetguncha
     const total = sum(use, predict); let top = null;
-    use.forEach(r => { if (total - predict(r) < need) return;
+    use.forEach(r => { if (total - predict(r) < need + spare(use.filter(x => x !== r))) return;
       const p = best(use.filter(x => x !== r), farms), g = len(path) - len(p);
       if (!top || g > top.g) top = { r, p, g }; });
     if (!top) break;
     use = use.filter(x => x !== top.r); path = top.p;
   }
-  return { path, use, farms, need, load:sum(use, predict), ready:ready.length };
+  return { path, use, farms, need, load:sum(use, predict), zax:spare(use), ready:ready.length };
 }
 
 // ---------- xarita ----------
@@ -240,8 +248,8 @@ function skip() { S.day[$("res").value].on = false; done("Bugun qatnovga kirmayd
 
 // ---------- 3. qatnov ----------
 function build() {
-  const have = sum(RES.filter(r => S.day[r.id].on), predict);
-  if (have < need()) return toast(`Yuk yetmaydi: ${need()} kg kerak, ${have} kg bor`);
+  const on = RES.filter(r => S.day[r.id].on), have = sum(on, predict), want = need() + spare(on);
+  if (have < want) return toast(`Yuk yetmaydi: zaxirasi bilan ${want} kg kerak, ${have} kg bor`);
   route = plan(); showPlan(); drawMap();
 }
 function showPlan() {
@@ -250,12 +258,12 @@ function showPlan() {
   const L1 = len(route.path);
   $("plan").innerHTML = `
     <div class="sum"><span>Tanlandi</span><b>${route.use.length} / ${route.ready} restoran</b></div>
-    <div class="sum"><span>Bashorat yuk</span><b>≈ ${route.load} kg (kerak ${route.need})</b></div>
+    <div class="sum"><span>Bashorat yuk</span><b>≈ ${route.load} ± ${route.zax} kg (kerak ${route.need})</b></div>
     <div class="sum"><span>Yo'l (to'g'ri chiziq)</span><b>${L1.toFixed(0)} km</b></div>
     <p class="note">Haydovchi har bekatda haqiqiy kiloni yozadi.</p>` +
     route.path.map((x, i) => x.id[0] === "f"
       ? `<div class="step f"><b>${i + 1}</b><div class="t">${x.name}<small>${S.pay[x.id]} kg tushiriladi</small></div></div>`
-      : `<div class="step"><b>${i + 1}</b><div class="t">${x.name}<small>${S.day[x.id].n} ta ${S.day[x.id].l} l · bashorat ${predict(x)} kg</small></div><input id="w_${x.id}" type="number" min="0" placeholder="kg" aria-label="Haqiqiy kg"></div>`).join("") +
+      : `<div class="step"><b>${i + 1}</b><div class="t">${x.name}<small>${S.day[x.id].n} ta ${S.day[x.id].l} l · bashorat ${predict(x)} ± ${Math.round(sd(x))} kg</small></div><input id="w_${x.id}" type="number" min="0" placeholder="kg" aria-label="Haqiqiy kg"></div>`).join("") +
     `<button class="btn ghost" onclick="sample()">Kilolarni namuna bilan to'ldirish</button><button class="btn" onclick="finish()">Qatnov tugadi</button>`;
 }
 // namuna kilolar: har restoranning o'z (to'qilgan) og'irligi bor, o'rganishni ko'rsatish uchun
@@ -270,6 +278,24 @@ function finish() {
   const after = sum(got, x => Math.abs(predict(x.r) - x.w)) / got.length;
   S.last = { n:got.length, before, after }; route = null; done("Saqlandi, ilova o'rgandi");
   document.querySelector("main").scrollTop = 0;
+}
+
+// 10 kunlik simulyatsiya: har kun AVVAL bashorat, KEYIN haqiqiy kilo ko'riladi. Kilolar to'qilgan, natija dalil emas.
+function simulate() {
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const noise = () => (rnd() + rnd() + rnd() - 1.5) * 0.12, real = RES.map(() => 0.35 + rnd() * 0.4), seen = RES.map(() => []);
+  const days = [];
+  for (let d = 1; d <= 10; d++) {
+    let a = 0, b = 0;
+    RES.forEach((r, i) => { const L = S.day[r.id].n * S.day[r.id].l, w = L * (real[i] + noise());
+      const k = (K0 * ISHONCH + sum(seen[i], x => x)) / (ISHONCH + seen[i].length);
+      a += Math.abs(L * K0 - w); b += Math.abs(L * k - w); seen[i].push(w / L); });
+    days.push([d, a / RES.length, b / RES.length]);
+  }
+  const f = x => x.toFixed(1).replace(".", ",") + " kg";
+  $("sim").innerHTML = `<div class="sum" style="margin-top:8px"><span>O'rtacha xato</span><b>bir xil qoida → o'rganuvchi</b></div>` +
+    days.filter(x => [1, 2, 5, 10].includes(x[0])).map(x => `<div class="sum"><span>${x[0]}-kun</span><b>${f(x[1])} → ${f(x[2])}</b></div>`).join("") +
+    `<p class="note">Bir xil qoida: hamma idish "1 l = 0,5 kg". Har kun avval bashorat qilinadi, keyin kilo ochiladi. Kilolar to'qilgan: bu qanday ishlashini ko'rsatadi, haqiqiy aniqlikni isbotlamaydi.</p>`;
 }
 
 // ---------- umumiy ----------
