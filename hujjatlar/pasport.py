@@ -11,21 +11,21 @@ DATA = {'nomi': 'Yemish',
               {'qiladi': 'Biz "Yo\'lni hisoblash" ni bosamiz', 'oladi': "Kerakli restoranlar, taxminiy yuk va yo'l tartibi"},
               {'qiladi': 'Haydovchi har bekatda kilo yozadi', 'oladi': "Qatnov yakuni; keyingi taxminiy yuk aniqroq bo'ladi"}],
  'ishlaydi': "Kepak bilan solishtirish, haftalik buyurtma, hafta ochilish hisobi, restoran e'loni, yo'l tuzish; qo'shimcha: kilo bashorati. Ro'yxatdan "
-             "o'tmasdan ochiladi. Telegram'da: t.me/yemish_uzbot (pastdagi tugma).",
- 'taqlid': "Restoran, fermalar va kilolar namuna, haqiqiy emas. Server yo'q: uch rol bitta brauzerda. To'lov, yetkazish, xabar va sifat bahosi yo'q. "
-           "Taxminlar: 800 so'm/kg, qatnov 200 000 so'm, 1 l ≈ 1 kg (faraz); idishning yarmi ovqat, 1 kg kepak o'rniga 2,9 kg qoldiq (suhbatdoshlar gapidan). "
-           "Masofa to'g'ri chiziq bo'yicha.",
- 'keyin': "Bir haftalik sinov (kanvas, 8-bo'lim), keyin server, ko'cha bo'yicha yo'l, sifat bahosi.",
+             "o'tmasdan ochiladi. Telegram'da: t.me/yemish_uzbot.",
+ 'taqlid': "Restoran, fermalar va kilolar namuna, haqiqiy emas. Server yo'q. To'lov, yetkazish, xabar va sifat bahosi yo'q. Taxminlar: 800 so'm/kg, qatnov 200 "
+           "000 so'm, 1 l ≈ 1 kg (faraz); idishning yarmi ovqat, 1 kg kepak o'rniga 2,9 kg qoldiq (suhbatdoshlar gapidan). Masofa to'g'ri chiziq bo'yicha.",
+ 'keyin': "Bir haftalik sinov, keyin server, ko'cha bo'yicha yo'l, sifat bahosi.",
  'tekshirish': [{'harakat': 'Havolani oching ("1. Fermer"). Pastda "Hafta ochilmaydi: kuniga yana 56 kg buyurtma kerak".'},
                 {'harakat': '"Oldindan to\'lash (namuna)" ni bosing: 3 fermer, 291 kg/kun, "Hafta ochiladi".'},
-                {'harakat': '"3. Qatnov" → "Yo\'lni hisoblash": 15 restorandan 10 tasi, ≈ 340 ± 27 kg (kerak 291), yo\'l xaritada.'},
+                {'harakat': '"3. Qatnov" → "Yo\'lni hisoblash": 10/15 restoran, ≈ 340 ± 27 kg, yo\'l xaritada.'},
                 {'harakat': '"Kilolarni namuna bilan to\'ldirish" → "Qatnov tugadi": "Qatnov yakuni" chiqadi (kilolar namuna, haqiqiy emas).'},
                 {'harakat': '"2. Restoran": idish kiritib, katakchani belgilab, "Tayyor" ni bosing. Qaytadan: "Namunani boshidan boshlash".'}],
- 'vositalar': 'HTML, CSS, JavaScript; Leaflet xaritasi; GitHub Pages; Git',
- 'si': "Claude (Claude Code): kod, hujjat matnlari qoralamasi, tahlil, manba izlash. Suhbat audiolarini matnga o'girish: ElevenLabs, Google AI Studio va lokal "
-       "Ovozify-whisper-small-uz-v1 modeli (faster-whisper). MVP'ning asosi SI emas, tashqi SI yo'q: qo'shimcha kilo bashorati statistik model (Bayes "
-       "o'rtachasi), yo'l algoritmi 2-opt. Video: animatsiya kodi Claude Code yordamida (HyperFrames), ovoz va yuzlar jamoaniki. G'oya, suhbatlar va qarorlar "
-       'jamoaniki.',
- 'begona': 'Leaflet 1.9.4 (BSD-2); xarita © OpenStreetMap (ODbL); Telegram Web App skripti. Kanvasdagi raqam manbasi kanvasda.',
- 'sinov': "Hali foydalanuvchiga ko'rsatilmagan. Reja: sinov haftasining birinchi kuni suhbatdosh fermerlar yordamsiz haftalik yem buyurtma qilib ko'radi, "
-          "qayerda to'xtaganini yozamiz."}
+ 'vositalar': 'HTML, CSS, JavaScript; Leaflet; GitHub Pages; Git. Video: HyperFrames, ffmpeg, Python, OpenCV',
+ 'si': 'Claude (Claude Code): MVP kodi, hujjat qoralamalari, tahlil, manba izlash; videoda animatsiya, xarita, musiqa sintezi, ovoz tozalash va kadrlash kodi, '
+       "ssenariy tahriri. Transkripsiya: ElevenLabs, Google AI Studio, lokal Ovozify-whisper-small-uz-v1; videoda so'z vaqti: faster-whisper. SI ovoz, avatar, "
+       "rasm yo'q. MVP asosi SI emas: kilo bashorati Bayes o'rtachasi, yo'l 2-opt. G'oya, suhbat, qarorlar jamoaniki.",
+ 'begona': 'MVP: Leaflet (BSD-2), © OpenStreetMap (ODbL), Telegram skripti. Video: Inter, Playfair, JetBrains Mono (OFL), Ink Free (Microsoft); OpenStreetMap, '
+           'OpenFreeMap, OSRM; GSAP, MapLibre, qrcode-generator; "whoosh" (DJT4NN3R, CC0), "pop" (HyperFrames); suhbatdosh ovozi ≈3 s; O\'zMU logosi. Musiqa '
+           "kodda sintez. To'liq: repo, docs/video-materiallar.md",
+ 'sinov': "Hali ko'rsatilmagan. Reja: sinov haftasining 1-kuni suhbatdosh fermerlar yordamsiz haftalik yem buyurtma qilib ko'radi, qayerda to'xtaganini "
+          'yozamiz.'}
