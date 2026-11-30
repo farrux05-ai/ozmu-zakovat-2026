@@ -26,6 +26,6 @@ DATA = {'nomi': 'Yemish',
        "rasm yo'q. MVP asosi SI emas: kilo bashorati Bayes o'rtachasi, yo'l 2-opt. G'oya, suhbat, qarorlar jamoaniki.",
  'begona': 'MVP: Leaflet (BSD-2), © OpenStreetMap (ODbL), Telegram skripti. Video: Inter, Playfair, JetBrains Mono (OFL), Ink Free (Microsoft); OpenStreetMap, '
            'OpenFreeMap, OSRM; GSAP, MapLibre, qrcode-generator; "whoosh" (DJT4NN3R, CC0), "pop" (HyperFrames); suhbatdosh ovozi ≈3 s; O\'zMU logosi. Musiqa '
-           "kodda sintez. To'liq: repo, docs/video-materiallar.md",
- 'sinov': "Hali ko'rsatilmagan. Reja: sinov haftasining 1-kuni suhbatdosh fermerlar yordamsiz haftalik yem buyurtma qilib ko'radi, qayerda to'xtaganini "
-          'yozamiz.'}
+           "kodda sintez qilingan. To'liq: repo, docs/video-materiallar.md",
+ 'sinov': "Hali foydalanuvchiga ko'rsatilmagan. Reja: sinov haftasining 1-kuni suhbatdosh fermerlar yordamsiz haftalik yem buyurtma qilib ko'radi, qayerda "
+          "to'xtaganini yozamiz."}
