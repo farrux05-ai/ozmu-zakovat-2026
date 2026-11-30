@@ -13,3 +13,7 @@ node_modules/
 # Shaxsiy ma'lumotlar (telefonlar, suhbatdoshlar) va yig'ilgan PDF'lar
 maxfiy/
 chiqish/
+
+# Ichki ish yozuvlari
+CLAUDE.md
+hujjatlar/YORIQNOMA.md

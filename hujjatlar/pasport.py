@@ -12,14 +12,14 @@ DATA = {'nomi': 'Yemish',
               {'qiladi': 'Haydovchi har bekatda kilo yozadi', 'oladi': "Qatnov yakuni; keyingi taxminiy yuk aniqroq bo'ladi"}],
  'ishlaydi': "Kepak bilan solishtirish, haftalik buyurtma, hafta ochilish hisobi, restoran e'loni, yo'l tuzish; qo'shimcha: kilo bashorati. Ro'yxatdan "
              "o'tmasdan ochiladi. Telegram'da: t.me/yemish_uzbot (pastdagi tugma).",
- 'taqlid': 'Restoran, fermalar va "namuna kilolar" o\'ylab topilgan. Server yo\'q: uch rol bitta brauzerda. To\'lov, yetkazish, xabar va sifat bahosi yo\'q. '
+ 'taqlid': "Restoran, fermalar va kilolar namuna, haqiqiy emas. Server yo'q: uch rol bitta brauzerda. To'lov, yetkazish, xabar va sifat bahosi yo'q. "
            "Taxminlar: 800 so'm/kg, qatnov 200 000 so'm, 1 l ≈ 1 kg (faraz); idishning yarmi ovqat, 1 kg kepak o'rniga 2,9 kg qoldiq (suhbatdoshlar gapidan). "
            "Masofa to'g'ri chiziq bo'yicha.",
  'keyin': "Bir haftalik sinov (kanvas, 8-bo'lim), keyin server, ko'cha bo'yicha yo'l, sifat bahosi.",
  'tekshirish': [{'harakat': 'Havolani oching ("1. Fermer"). Pastda "Hafta ochilmaydi: kuniga yana 56 kg buyurtma kerak".'},
                 {'harakat': '"Oldindan to\'lash (namuna)" ni bosing: 3 fermer, 291 kg/kun, "Hafta ochiladi".'},
                 {'harakat': '"3. Qatnov" → "Yo\'lni hisoblash": 15 restorandan 10 tasi, ≈ 340 ± 27 kg (kerak 291), yo\'l xaritada.'},
-                {'harakat': '"Kilolarni namuna bilan to\'ldirish" → "Qatnov tugadi": "Qatnov yakuni" chiqadi (kilolar to\'qilgan).'},
+                {'harakat': '"Kilolarni namuna bilan to\'ldirish" → "Qatnov tugadi": "Qatnov yakuni" chiqadi (kilolar namuna, haqiqiy emas).'},
                 {'harakat': '"2. Restoran": idish kiritib, katakchani belgilab, "Tayyor" ni bosing. Qaytadan: "Namunani boshidan boshlash".'}],
  'vositalar': 'HTML, CSS, JavaScript; Leaflet xaritasi; GitHub Pages; Git',
  'si': "Claude (Claude Code): kod, hujjat matnlari qoralamasi, tahlil, manba izlash. Suhbat audiolarini matnga o'girish: ElevenLabs, Google AI Studio va lokal "

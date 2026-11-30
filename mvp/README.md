@@ -21,7 +21,7 @@ Telegram Mini App (qo'shimcha): https://t.me/yemish_uzbot, pastdagi tugma. Bot x
 | 1 kg kepak o'rniga 2,9 kg qoldiq; idishning yarmi ovqat | suhbatdoshlar gapidan, o'lchov emas |
 
 ## Taqlid
-Server yo'q (`localStorage`). Restoran va fermalar, "namuna kilolar" o'ylab topilgan. To'lov, yetkazish, xabar va sifat bahosi yo'q.
+Server yo'q (`localStorage`). Restoran va fermalar, kilolar namuna, haqiqiy emas. To'lov, yetkazish, xabar va sifat bahosi yo'q.
 
 ```bash
 python3 -m http.server 8765 --directory mvp

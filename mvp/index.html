@@ -268,7 +268,7 @@ function showPlan() {
       : `<div class="step"><b>${i + 1}</b><div class="t">${x.name}<small>${S.day[x.id].n} ta ${S.day[x.id].l} l · bashorat ${predict(x)} ± ${Math.round(sd(x))} kg</small></div><input id="w_${x.id}" type="number" min="0" placeholder="kg" aria-label="Haqiqiy kg"></div>`).join("") +
     `<button class="btn ghost" onclick="sample()">Kilolarni namuna bilan to'ldirish</button><button class="btn" onclick="finish()">Qatnov tugadi</button>`;
 }
-// namuna kilolar: har restoranning o'z (to'qilgan) og'irligi bor, o'rganishni ko'rsatish uchun
+// namuna kilolar: har restoranning o'z namunaviy og'irligi (haqiqiy o'lchov emas) bor, o'rganishni ko'rsatish uchun
 function sample() { route.use.forEach(r => { const i = RES.indexOf(r); $("w_" + r.id).value = Math.round(S.day[r.id].n * S.day[r.id].l * (0.4 + (i * 7 % 10) * 0.04)); }); }
 function finish() {
   const got = route.use.map(r => ({ r, w:+$("w_" + r.id).value })).filter(x => x.w > 0);
@@ -282,7 +282,7 @@ function finish() {
   document.querySelector("main").scrollTop = 0;
 }
 
-// 10 kunlik simulyatsiya: har kun AVVAL bashorat, KEYIN haqiqiy kilo ko'riladi. Kilolar to'qilgan, natija dalil emas.
+// 10 kunlik simulyatsiya: har kun AVVAL bashorat, KEYIN haqiqiy kilo ko'riladi. Kilolar namuna, natija dalil emas.
 function simulate() {
   let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   const noise = () => (rnd() + rnd() + rnd() - 1.5) * 0.12, real = RES.map(() => 0.35 + rnd() * 0.4), seen = RES.map(() => []);
@@ -297,7 +297,7 @@ function simulate() {
   const f = x => x.toFixed(1).replace(".", ",") + " kg";
   $("sim").innerHTML = `<div class="sum" style="margin-top:8px"><span>O'rtacha xato</span><b>bir xil qoida → o'rganuvchi</b></div>` +
     days.filter(x => [1, 2, 5, 10].includes(x[0])).map(x => `<div class="sum"><span>${x[0]}-kun</span><b>${f(x[1])} → ${f(x[2])}</b></div>`).join("") +
-    `<p class="note">Bir xil qoida: hamma idish "1 l = 0,5 kg". Har kun avval bashorat qilinadi, keyin kilo ochiladi. Kilolar to'qilgan: bu qanday ishlashini ko'rsatadi, haqiqiy aniqlikni isbotlamaydi.</p>`;
+    `<p class="note">Bir xil qoida: hamma idish "1 l = 0,5 kg". Har kun avval bashorat qilinadi, keyin kilo ochiladi. Kilolar namuna, haqiqiy o'lchov emas: bu qanday ishlashini ko'rsatadi, haqiqiy aniqlikni isbotlamaydi.</p>`;
 }
 
 // ---------- umumiy ----------

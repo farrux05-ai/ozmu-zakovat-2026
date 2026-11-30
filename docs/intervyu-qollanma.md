@@ -1,6 +1,6 @@
 # Intervyu qo'llanmasi
 
-Tashkilotchining 2-shabloni asosida. Natijalar `maxfiy/jurnal.py` ga yoziladi (repoga tushmaydi), u yerdan `Jurnal_[Jamoa].pdf` yig'iladi.
+Tashkilotchining 2-shabloni asosida. Natijalar intervyu jurnaliga yoziladi. Jurnal ommaga e'lon qilinmaydi.
 
 ## Talablar
 - Kamida **3**, yaxshisi **5–7** suhbat. Suhbatdoshlar **mikro-auditoriyadan** (kursdosh yoki qarindosh faqat auditoriya aynan ular bo'lsa).

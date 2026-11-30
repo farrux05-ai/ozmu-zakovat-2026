@@ -12,7 +12,7 @@ Bu yerda sprintning birinchi kunidan (27-noyabr 2026) boshlab ish tarixi saqlana
 | Muddat | 30-noyabr 2026 |
 
 ## Nega bu muammo
-Jamoamiz a'zosi ofitsiant bo'lib ishlagan va qolgan ovqatni tashlashga majbur bo'lgan. Buni jamoa bo'lib muammo sifatida ko'rdik va izlandik: **bu kimga kerak?** Qoldiqni mol-qo'yga berish mumkin, lekin suhbatlarda bildikki, bu yo'l allaqachon bor: tanish orqali bepul ketadi. Lichinka boqadigan fermer esa yemga har oy pul to'laydi, shuning uchun uni tanladik. Keyin suhbatlar yechimni ham o'zgartirdi: yolg'iz fermerga yetkazish qimmat bo'lishi mumkin ekan, shunda jamlangan qatnovga keldik.
+Jamoamiz a'zosi ofitsiant bo'lib ishlagan va qolgan ovqatni tashlashga majbur bo'lgan. Buni jamoa bo'lib muammo sifatida ko'rdik va izlandik: **bu kimga kerak?** Qoldiqni mol-qo'yga berish mumkin, lekin suhbatlarda bildikki, bu yo'l allaqachon bor: tanish orqali, ko'pincha bepul ketadi. Lichinka boqadigan fermer esa yemga har oy pul to'laydi, shuning uchun uni tanladik. Keyin suhbatlar yechimni ham o'zgartirdi: yolg'iz fermerga yetkazish qimmat bo'lishi mumkin ekan, shunda jamlangan qatnovga keldik.
 
 ## Yechim: Yemish
 **Restorandan fermaga yem.** Bir yo'nalishdagi fermerlar haftalik yemga birga buyurtma berib, oldindan to'laydi. Yig'ilgan pul qatnovni qoplasagina hafta ochiladi. Yollangan mashina saralangan qoldiqni restoranlardan bitta qatnovda yig'ib, fermerlarga tarqatadi.
@@ -21,13 +21,16 @@ Jamoamiz a'zosi ofitsiant bo'lib ishlagan va qolgan ovqatni tashlashga majbur bo
 
 ## Tuzilma
 ```
-docs/       reja, intervyu qo'llanmasi, B variant
-video/      video qarori, ssenariy, tasvirga olish cheklisti
-hujjatlar/  kanvas, MVP pasporti, jurnal: matn -> A4 PDF (build.py)
-mvp/        MVP-layt (kod yoki havola)
+mvp/        ishlaydigan prototip (bitta HTML fayl)
+hujjatlar/  kanvas va MVP pasporti matni, PDF generatori, dalillar tekshiruvi
+docs/       ish rejasi, g'oya tarixi, intervyu qo'llanmasi, kilo bashorati
 ```
 
-Intervyular jurnali bu repozitoriyda saqlanmaydi: unda suhbatdoshlarning kontaktlari bor va qoidaga ko'ra uni faqat tashkilotchilar ko'radi.
+## Intervyular
+7 ta suhbat: 4 ta to'yxona va restoran, 3 ta lichinka boqqan yoki boqadigan odam. Jurnal bu yerda saqlanmaydi: unda suhbatdoshlarning kontaktlari bor, u faqat tashkilotchilarga topshiriladi.
+
+## Nima sinalgan, nima yo'q
+Prototip ishlaydi, lekin undagi restoran, ferma va kilolar namuna, narx va qatnov xarajati faraz. Yetkazish va to'lov hali sinalmagan.
 
 ## Sun'iy intellektdan foydalanish
-Qaysi SI vositasi nima uchun ishlatilgani MVP pasportida ko'rsatiladi (qoidalar, 7-band).
+Claude Code kod, hujjat matnlari qoralamasi, tahlil va manba izlashda ishlatilgan. Suhbat audiolari mashinada matnga o'girilgan. To'liq ro'yxat MVP pasportida.

@@ -10,4 +10,4 @@ python3 build.py shablon    # bo'sh shablonlar (kulrang ko'rsatmalar)
 ```
 Google Chrome kerak (headless PDF), shriftlar uchun internet.
 
-To'ldirish qoidalari: [YORIQNOMA.md](YORIQNOMA.md).
+Matn `kanvas.py` va `pasport.py` da. `python3 build.py tekshir` har raqamning asosi va iqtibos jurnalda borligini tekshiradi. Jurnal va tarkib repoda yo'q.

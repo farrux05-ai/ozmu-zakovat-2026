@@ -12,4 +12,4 @@ Bir xil idish har restoranda va har kuni har xil og'irlikda (jamoa tajribasi; su
 4. **Qaror:** buyurtma + zaxirani qoplaydigan restoranlar tanlanadi, ortiqchasi yo'lni eng ko'p qisqartiradigan tartibda chiqariladi.
 
 ## Nima emas
-Chatbot emas, tashqi SI xizmati emas. Yo'l tuzish optimallashtirish algoritmi (2-opt), SI emas. MVP'dagi 10 kunlik simulyatsiya to'qilgan kilolarda ishlaydi: mexanizmni ko'rsatadi, aniqlikni isbotlamaydi. Haqiqiy aniqlik bir haftalik sinovda o'lchanadi.
+Chatbot emas, tashqi SI xizmati emas. Yo'l tuzish optimallashtirish algoritmi (2-opt), SI emas. MVP'dagi 10 kunlik simulyatsiya namuna (haqiqiy o'lchov emas) kilolarda ishlaydi: mexanizmni ko'rsatadi, aniqlikni isbotlamaydi. Haqiqiy aniqlik bir haftalik sinovda o'lchanadi.
