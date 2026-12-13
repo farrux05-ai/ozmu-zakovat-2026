@@ -1,0 +1,2 @@
+{ "name": "Yemish", "short_name": "Yemish", "description": "Restorandan fermaga yem", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#FFFFFF", "theme_color": "#FFFFFF", "lang": "uz",
+  "icons": [{ "src": "belgi.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }] }

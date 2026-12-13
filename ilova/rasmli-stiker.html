@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Yemish · bochka stikerlari</title>
+<!-- Bochkalar bir xil rangda: qaysisiga nima solinishini shu stiker aytadi. Har bochkaga bitta A4.
+     QR yorliq alohida (ilovada Sozlash → Stikerlar), u stikerdagi uzuq chiziqli joyga yopishtiriladi. -->
+<style>
+@font-face { font-family:Golos; src:url(golos.woff2) format("woff2"); font-weight:400 900; }
+@page { size:A4; margin:0; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:Golos, system-ui, sans-serif; background:#E4E7E4; color:#0F2A1F; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.bet { width:210mm; height:297mm; padding:8mm; background:#fff; margin:10mm auto; display:flex; break-after:page; }
+.karta { flex:1; display:flex; flex-direction:column; border:.5mm solid #C9D0CB; border-radius:9mm; overflow:hidden; }
+.yuqori { flex:1; display:flex; flex-direction:column; background:var(--r); color:var(--y); padding:11mm 9mm 9mm; }
+.soz { font-weight:900; font-size:var(--o, 33mm); line-height:.84; letter-spacing:-.025em; margin-left:-.06em; }
+.qator { display:flex; align-items:center; gap:4mm; margin:6mm 0 5mm; } .ost { font-size:7.600mm; font-weight:500; line-height:1.150; }
+.yorliq { display:inline-flex; align-items:center; gap:2.500mm; border-radius:20mm; padding:1.800mm 5.500mm 1.800mm 2mm; font-weight:800; font-size:6.600mm; letter-spacing:.04em; background:#fff; color:#0F2A1F; flex:none; }
+.yorliq svg { width:8mm; height:8mm; }
+.uch { display:grid; grid-template-columns:repeat(3, 1fr); gap:4mm; }
+.tile { background:#fff; border-radius:6mm; padding:3mm 2mm 3.500mm; text-align:center; }
+.tile svg { display:block; width:100%; height:auto; }
+.tile b { display:block; font-size:6.300mm; font-weight:700; line-height:1.100; margin-top:.500mm; color:#0F2A1F; }
+.qahramon { flex:1 1 0; min-height:0; display:grid; grid-template-columns:1fr 64mm; grid-template-rows:1fr 1fr; gap:4mm; }
+.qahramon .tile { display:flex; flex-direction:column; min-height:0; padding:3mm 2mm 3.500mm; } .qahramon .tile svg { flex:1 1 0; min-height:0; width:100%; height:auto; }
+.qahramon .tile:first-child { grid-row:span 2; padding:5mm 4mm 5mm; } .qahramon .tile:first-child b { font-size:8.500mm; }
+.past { display:flex; gap:6mm; padding:7mm 9mm 0; align-items:flex-end; }
+.solmang { flex:1; } .solmang .yorliq { background:#D62D20; color:#fff; margin:0 0 4mm; }
+.solmang .tile { background:#F3F5F2; padding:2.500mm 1.500mm 3mm; } .solmang .tile b { font-size:5.300mm; }
+.qrjoy { flex:none; width:62mm; height:74mm; border:.700mm dashed #A3ADA7; border-radius:5mm; display:grid; place-content:center; text-align:center; color:#6B7670; font-size:4.400mm; line-height:1.300; }
+.qrjoy svg { width:12mm; height:12mm; margin:0 auto 2mm; color:#A3ADA7; }
+.oyoq { display:flex; justify-content:space-between; align-items:center; padding:4mm 9mm 6mm; font-size:4.600mm; color:#4F5C55; }
+.oyoq b { font-weight:700; color:#0F2A1F; }
+.ekran { max-width:210mm; margin:10mm auto 0; display:flex; gap:3mm; flex-wrap:wrap; align-items:center; font-size:15px; }
+.ekran a, .ekran button { font:inherit; padding:10px 16px; border-radius:12px; border:0; background:#fff; color:#0F2A1F; text-decoration:none; cursor:pointer; } .ekran button { background:#0F2A1F; color:#fff; font-weight:600; }
+@media print { body { background:#fff; } .bet { margin:0; } .ekran { display:none; } }
+</style>
+</head>
+<body>
+<div class="ekran"><button onclick="print()">Chop etish</button><a href="?">Uchalasi</a><a href="?t=non">Non</a><a href="?t=sabzavot">Sabzavot</a><a href="?t=ovqat">Ovqat</a><span>Rangli printerda, A4, «Haqiqiy o'lcham» bilan. Kesgach, ustidan skotch yoki laminatsiya.</span></div>
+<main id="betlar"></main>
+<script>
+const f = n => Math.round(n * 10) / 10;
+let urug = 7; const tasodif = () => (urug = (urug * 16807) % 2147483647) / 2147483647;
+const soya = (y = 108, rx = 44) => `<ellipse cx="60" cy="${y}" rx="${rx}" ry="5" fill="#000" opacity=".1"/>`;
+
+// ---- SOLING: non ----
+function obiNon() {
+  let s = soya(110) + `<circle cx="60" cy="60" r="50" fill="#BE7428"/><circle cx="60" cy="57" r="49" fill="#E29C48"/><circle cx="60" cy="56" r="45" fill="#EDB15E"/><circle cx="60" cy="58.5" r="27" fill="#CF883D"/><circle cx="60" cy="60" r="25" fill="#F5DBA5"/><circle cx="60" cy="60" r="2.8" fill="#A9631F"/>`;
+  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; s += `<circle cx="${f(60 + 12.5 * Math.cos(a))}" cy="${f(60 + 12.5 * Math.sin(a))}" r="2.3" fill="#A9631F"/>`; }
+  for (let k = 0; k < 16; k++) { const a = k * Math.PI / 8 + .2; s += `<circle cx="${f(60 + 20 * Math.cos(a))}" cy="${f(60 + 20 * Math.sin(a))}" r="1.3" fill="#C98E4A"/>`; }
+  for (let k = 0; k < 16; k++) { const a = k * 2 * Math.PI / 16 + .15, r = 35 + (k % 2) * 4, x = f(60 + r * Math.cos(a)), y = f(56 + r * Math.sin(a)); s += k % 3 === 0 ? `<circle cx="${x}" cy="${y}" r="1.2" fill="#2B1B10"/>` : `<ellipse cx="${x}" cy="${y}" rx="2.5" ry="1.2" fill="#FFF3D6" transform="rotate(${f(a * 180 / Math.PI + 90)} ${x} ${y})"/>`; }
+  return s + `<path d="M22 44a42 42 0 0 1 28-30" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".35"/>`;
+}
+const somsa = () => soya(104, 50) + `<path d="M55 24c2.800-4 7.200-4 10 0l48 66c3 4.500 0 10-5.500 10h-96C6 100 3 94.500 6 90z" fill="#B96A22"/><path d="M55.800 26.500c2.400-3.300 6-3.300 8.400 0l45 61.500c2.300 3.500-.2 7.500-4.500 7.500H15.300c-4.300 0-6.800-4-4.500-7.500z" fill="#E59E45"/><path d="M58 29 14.500 88.500c-1.400 2.500.3 5 3.300 5H52z" fill="#F2BA66"/><path d="M60 30c-3 22-5 43-7 63.500" stroke="#BF782E" stroke-width="2.600" fill="none" opacity=".6"/>`
+  + `<path d="M13 93.500q3.500-4.500 7 0t7 0 7 0 7 0 7 0 7 0 7 0 7 0 7 0 7 0 7 0 7 0 7 0 7 0" stroke="#B96A22" stroke-width="2.600" fill="none"/>`
+  + [[48, 56, 20], [66, 62, -30], [40, 74, 60], [76, 80, 10], [60, 84, -50], [30, 86, 30], [88, 88, -20], [56, 70, 80], [62, 46, 0], [24, 80, -40], [70, 50, 40]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="2.600" ry="1.300" fill="#FFF2D2" transform="rotate(${r} ${x} ${y})"/>`).join("");
+const bolak = () => soya(108, 50) + `<path d="M12 82c0-28 20-46 48-46s48 18 48 46v6c0 6-4 10-10 10H22c-6 0-10-4-10-10z" fill="#BE7428"/><path d="M15 80c0-25 19-41 45-41s45 16 45 41z" fill="#E09B47"/><path d="M22 72c3-17 18-27 38-27" stroke="#F1C27C" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M38 62l12-12M56 58l12-12M74 62l12-12" stroke="#F6D49A" stroke-width="4.500" stroke-linecap="round"/>`
+  + `<g transform="rotate(-8 34 88)"><rect x="13" y="66" width="40" height="42" rx="11" fill="#B86E25"/><rect x="17.500" y="70.500" width="31" height="33" rx="7.500" fill="#F8E4B8"/><g fill="#E2C07D"><circle cx="25" cy="80" r="1.700"/><circle cx="36" cy="77" r="1.300"/><circle cx="41" cy="88" r="1.700"/><circle cx="28" cy="93" r="1.300"/><circle cx="33" cy="86" r="1"/><circle cx="23" cy="88" r="1"/></g></g>`;
+
+// ---- SOLING: sabzavot ----
+const sabzi = () => soya(110, 40) + `<g transform="translate(3 2) scale(2.35)"><g fill="#23934B"><path d="M30 18C25 12 26 6 30 2c4 4 4 10 2 16z"/><path d="M31 18c2-7 8-10 14-9-1 6-6 10-13 10z"/><path d="M31 18c6-1 11 2 13 7-5 1-11-1-13-6z"/></g><path d="M32.500 15.500c5.500 5.500 2 12.500-5 18.500C21 39.500 11 44.500 5 45c.5-6 5-16 10.500-22.500 6-7 12-11.500 17-7z" fill="#F07F2B"/><path d="M14 27c3-5 6-8 10-11" stroke="#F9A866" stroke-width="2" stroke-linecap="round" fill="none"/><path d="M19.500 22l5 5M13.500 30l4 4M26.500 16.500l4.500 4.500M9 37l3 3" stroke="#C75B12" stroke-width="2" stroke-linecap="round"/></g>`;
+const pochoq = () => soya(110, 48) + `<path d="M58 24c20-8 44 2 48 22s-6 38-26 42-42-4-46-22 4-34 24-42z" fill="#A8743E"/><path d="M82 27c14 6 23 18 22 32s-10 25-24 28c4-10 4-22-.5-32S78 36 82 27z" fill="#F4E2A6"/><path d="M87 38c5 5 8 12 7 20" stroke="#FFF7D8" stroke-width="3.500" stroke-linecap="round" fill="none"/>`
+  + `<path d="M52 44q3.500-3.500 7 0M60 64q3.500-3.500 7 0M44 58q3.500-3.500 7 0M66 40q3-3 6 0" stroke="#6E4520" stroke-width="2.600" stroke-linecap="round" fill="none"/>`
+  + `<path d="M80 87C64 96 40 100 26 94S12 74 24 70s22 4 18 12-14 6-14 0" fill="none" stroke="#8A5A2B" stroke-width="11" stroke-linecap="round"/><path d="M80 87C64 96 40 100 26 94S12 74 24 70s22 4 18 12-14 6-14 0" fill="none" stroke="#F0D894" stroke-width="5.500" stroke-linecap="round"/>`;
+const olma = () => soya(110, 30) + `<path d="M36 22c10-7 38-7 48 0 4 3 3 9-2 13-7 6-9 14-9 25s2 19 9 25c5 4 6 10 2 13-10 7-38 7-48 0-4-3-3-9 2-13 7-6 9-14 9-25s-2-19-9-25c-5-4-6-10-2-13z" fill="#F7E8C4"/><path d="M36 22c10-7 38-7 48 0 4 3 3 9-2 13-12-5-32-5-44 0-5-4-6-10-2-13z" fill="#D93A2F"/><path d="M36 98c10 7 38 7 48 0 4-3 3-9-2-13-12 5-32 5-44 0-5 4-6 10-2 13z" fill="#C2302A"/><path d="M42 24c6-3 14-4 20-4" stroke="#F28A7E" stroke-width="3" stroke-linecap="round" fill="none"/>`
+  + `<path d="M52 44q8 16 0 32M68 44q-8 16 0 32" stroke="#E6CF96" stroke-width="2.200" fill="none"/><ellipse cx="56" cy="58" rx="2.600" ry="4.400" fill="#5B3218" transform="rotate(-15 56 58)"/><ellipse cx="64" cy="63" rx="2.600" ry="4.400" fill="#5B3218" transform="rotate(15 64 63)"/><path d="M60 19q1-8 5-12" stroke="#6B4423" stroke-width="3.500" stroke-linecap="round" fill="none"/><path d="M64 10c6-7 17-7 21-2-5 7-15 8-21 2z" fill="#3E9E4F"/>`;
+
+// ---- SOLING: tayyor ovqat ----
+const likop = (r1, r2, ich) => soya(104, 52) + `<ellipse cx="60" cy="80" rx="55" ry="22" fill="${r1}"/><ellipse cx="60" cy="78" rx="55" ry="22" fill="${r2}"/><ellipse cx="60" cy="77" rx="45" ry="16" fill="#fff"/>` + ich;
+function osh() {
+  urug = 11; let don = "";
+  for (let k = 0; k < 70; k++) { const a = tasodif() * Math.PI, r = Math.sqrt(tasodif()), x = f(60 + Math.cos(a) * 36 * r), y = f(78 - Math.sin(a) * 34 * r); if (y < 77) don += `<ellipse cx="${x}" cy="${y}" rx="1.700" ry=".8" fill="#FCE5A6" transform="rotate(${f(tasodif() * 180)} ${x} ${y})"/>`; }
+  let naqsh = ""; for (let k = 0; k < 24; k++) { const a = k * Math.PI / 12; naqsh += `<circle cx="${f(60 + 50 * Math.cos(a))}" cy="${f(78 + 19.500 * Math.sin(a))}" r="1.700" fill="#fff" opacity=".9"/>`; }
+  return likop("#1D47A8", "#2F5FE3", naqsh + `<path d="M19 77c3-23 20-39 41-39s38 16 41 39c-10 7-25 10-41 10s-31-3-41-10z" fill="#EDB542"/><path d="M60 38c-21 0-38 16-41 39 6 4 13 7 21 8-5-17 3-37 20-47z" fill="#F6CB62" opacity=".85"/>` + don
+    + [[42, 62, 30], [62, 52, -20], [74, 66, 60], [52, 72, -40], [84, 74, 10], [34, 73, 70], [66, 76, 20], [56, 60, 80]].map(([x, y, r]) => `<rect x="${x - 6}" y="${y - 1.6}" width="12" height="3.200" rx="1.600" fill="#E8641C" transform="rotate(${r} ${x} ${y})"/>`).join("")
+    + [[48, 52], [70, 58], [60, 68], [40, 70], [80, 66]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.800" fill="#D49A3C"/><circle cx="${x - .8}" cy="${y - .8}" r="1" fill="#F4D58C"/>`).join(""));
+}
+const makaron = () => likop("#B8C2CB", "#E7ECF0", `<path d="M23 78c2-18 18-31 37-31s35 13 37 31c-10 5-23 8-37 8s-27-3-37-8z" fill="#F3CE5E"/>`
+  + [[76, 26], [68, 30], [60, 36], [52, 42]].map(([y, w], i) => `<path d="M${60 - w} ${y}${Array.from({ length: Math.round(w / 6) }, (_, k) => ` q3 ${k % 2 ? 6 : -6} 6 0`).join("")}" stroke="${i % 2 ? "#F9E19A" : "#D9A93A"}" stroke-width="3" fill="none" stroke-linecap="round"/>`).join("")
+  + [[46, 62], [72, 60], [62, 70], [38, 74]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.600" fill="#4FA23A"/>`).join(""));
+const garnir = () => likop("#B8C2CB", "#E7ECF0", `<path d="M26 78c-3-11 5-19 14-17 2-11 17-15 24-7 9-6 22 0 20 11 9 2 11 13 4 17-13 5-49 5-62-4z" fill="#F4E0A2"/><path d="M38 70c6-4 12-4 18 0M56 62c6-4 12-4 18 0M46 78c8-3 16-3 24 0" stroke="#E1C677" stroke-width="2.500" stroke-linecap="round" fill="none"/>`
+  + [[92, 80], [99, 73], [84, 88]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6.500" fill="#EC7B28"/><circle cx="${x}" cy="${y}" r="3.500" fill="#F7A660"/>`).join("") + [[30, 87], [37, 91], [24, 82], [45, 90], [52, 92]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.200" fill="#4FA23A"/><circle cx="${x - 1}" cy="${y - 1}" r="1" fill="#8FD06E"/>`).join(""));
+
+// ---- SOLMANG ----
+const taqiq = s => `<circle cx="60" cy="60" r="56" fill="#fff"/><g transform="translate(12 12) scale(.8)">${s}</g><circle cx="60" cy="60" r="52" fill="none" stroke="#D62D20" stroke-width="8"/><path d="M23.200 23.200l73.600 73.600" stroke="#D62D20" stroke-width="8" stroke-linecap="round"/>`;
+const plastik = () => taqiq(`<path d="M52 14h16v10c0 4 12 9 12 22v56c0 5-3 8-8 8H48c-5 0-8-3-8-8V46c0-13 12-18 12-22z" fill="#D7ECFA" stroke="#6FA6D3" stroke-width="3"/><rect x="49" y="5" width="22" height="11" rx="2.500" fill="#2F5FE3"/><rect x="41.500" y="58" width="37" height="22" fill="#6FA6D3"/><path d="M47 46v52" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>`);
+const salfetka = () => taqiq(`<path d="M30 40 44 22l20 6 18-8 14 16 6 20-8 16 4 18-18 12-20-4-18 6-14-16-6-20 8-14z" fill="#fff" stroke="#55626B" stroke-width="3.500" stroke-linejoin="round"/><path d="M44 22l6 22-20-4M50 44l14-16 4 24 28-16M68 52l-8 24 20 10M60 76 38 70l12-26M38 70l-14 2M80 86l18-8M68 52l26 6" stroke="#8E9AA3" stroke-width="2.400" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M50 44l18 8-8 24-22-6z" fill="#E6EBEF"/>`);
+const suyak = () => taqiq(`<path d="M72 70l22 22" stroke="#C9B58B" stroke-width="15" stroke-linecap="round"/><path d="M72 70l22 22" stroke="#F2E7CC" stroke-width="10" stroke-linecap="round"/><circle cx="98" cy="88" r="8" fill="#F2E7CC" stroke="#C9B58B" stroke-width="2.500"/><circle cx="90" cy="98" r="8" fill="#F2E7CC" stroke="#C9B58B" stroke-width="2.500"/><path d="M26 28c14-15 42-13 50 4s0 34-12 42c-15 8-36 4-42-9s-8-25 4-37z" fill="#A94E24"/><path d="M30 31c12-11 32-11 40 0" stroke="#D27A42" stroke-width="6" stroke-linecap="round" fill="none"/>`);
+
+const SOLMANG = [[plastik, "Plastik"], [salfetka, "Salfetka, qog'oz"], [suyak, "Go'sht, suyak"]];
+const STIKER = {
+  non: { soz: "NON", o: "46mm", ost: "Non, somsa, xamir", r: "#EFA500", y: "#2B1D00", rasm: [[obiNon, "Non"], [somsa, "Somsa"], [bolak, "Non bo'lagi"]] },
+  sabzavot: { soz: "SABZAVOT", o: "31mm", ost: "Sabzavot va meva qoldig'i", r: "#178F4B", y: "#fff", rasm: [[sabzi, "Sabzavot"], [pochoq, "Po'choq"], [olma, "Meva qoldig'i"]] },
+  ovqat: { soz: "OVQAT", o: "44mm", ost: "Likopdagi ovqat qoldig'i", r: "#2F5FE3", y: "#fff", rasm: [[osh, "Osh"], [makaron, "Makaron"], [garnir, "Garnir"]] },
+};
+const svg = s => `<svg viewBox="0 0 120 120" aria-hidden="true">${s}</svg>`;
+const BELGI = { ha: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#178F4B"/><path d="M6.500 12.500l3.500 3.500 7.500-8" fill="none" stroke="#fff" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg>`, yoq: `<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M7.500 7.500l9 9M16.500 7.500l-9 9" stroke="#D62D20" stroke-width="2.800" stroke-linecap="round"/></svg>` };
+const bet = ([k, t]) => `<section class="bet" aria-label="${t.soz}"><div class="karta" style="--r:${t.r};--y:${t.y};${t.o ? `--o:${t.o}` : ""}">
+  <div class="yuqori"><div class="soz">${t.soz}</div><div class="qator"><div class="yorliq">${BELGI.ha}SOLING</div><div class="ost">${t.ost}</div></div>
+    <div class="qahramon">${t.rasm.map(([r, n]) => `<div class="tile">${svg(r())}<b>${n}</b></div>`).join("")}</div></div>
+  <div class="past"><div class="solmang"><div class="yorliq">${BELGI.yoq}SOLMANG</div><div class="uch">${SOLMANG.map(([r, n]) => `<div class="tile">${svg(r())}<b>${n}</b></div>`).join("")}</div></div>
+    <div class="qrjoy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"><path d="M4 8.500V4h4.500M15.500 4H20v4.500M20 15.500V20h-4.500M8.500 20H4v-4.500M8.500 8.500H11V11H8.500zM13.500 8.500h2V11h-2zM8.500 13.500h2v2h-2zM13.500 13.500h2v2h-2z"/></svg>QR yorliq<br>shu yerga</div></div>
+  <div class="oyoq"><span>Idish to'lsa, telefonda belgilang</span><b>Yemish</b></div></div></section>`;
+const t = new URLSearchParams(location.search).get("t");
+document.getElementById("betlar").innerHTML = Object.entries(STIKER).filter(([k]) => !t || k === t).map(bet).join("");
+</script>
+</body>
+</html>
