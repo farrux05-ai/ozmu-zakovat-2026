@@ -2,11 +2,14 @@
 // Kirish har qatnashchining shaxsiy kodi bilan tekshiriladi, shuning uchun verify_jwt = false.
 import { sorov } from "./mantiq.js";
 
-const URL_ = Deno.env.get("SUPABASE_URL") + "/rest/v1/", KALIT = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const URL_ = Deno.env.get("SUPABASE_URL") + "/rest/v1/";
+const KALIT = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || Deno.env.get("SUPABASE_SECRET_KEY") || "";
+const SARLAVHA: Record<string, string> = KALIT.startsWith("sb_") ? { apikey: KALIT } : { apikey: KALIT, authorization: "Bearer " + KALIT };   // yangi sb_ kalitlar faqat apikey da
 const rest = async (yol: string, q: RequestInit = {}) => {
-  const r = await fetch(URL_ + yol, { ...q, headers: { apikey: KALIT, authorization: "Bearer " + KALIT, "content-type": "application/json", ...(q.headers || {}) } });
+  const r = await fetch(URL_ + yol, { ...q, headers: { ...SARLAVHA, "content-type": "application/json", ...(q.headers || {}) } });
   if (!r.ok) throw new Error(`baza ${r.status}: ${await r.text()}`);
-  return r.status === 201 || r.status === 204 ? null : r.json();
+  const t = await r.text();   // yangilashda baza bo'sh javob qaytaradi (200, tanasiz): r.json() xato beradi
+  return t ? JSON.parse(t) : null;
 };
 const yoz = (jadval: string, qator: unknown, kalit: string, usul: string) => rest(`${jadval}?on_conflict=${kalit}`, { method: "POST", body: JSON.stringify(qator), headers: { prefer: `resolution=${usul},return=minimal` } });
 const KALITI: Record<string, string> = { ishtirokchi: "id", idish: "id", sozlama: "kalit" };
