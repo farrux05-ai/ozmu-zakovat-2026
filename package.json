@@ -1,0 +1,13 @@
+{
+  "name": "yemish",
+  "private": true,
+  "type": "module",
+  "description": "Yemish sinov ilovasi: server/lokal.mjs saytni (ilova/) va /api ni bitta joydan beradi. Railway shu fayl orqali Node loyihasini taniydi.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/lokal.mjs",
+    "test": "node sinov/api.test.mjs"
+  }
+}
