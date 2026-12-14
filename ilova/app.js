@@ -216,7 +216,8 @@ function qatnovReja() {
   const mb = manbalar(), fm = fermalar(), tola = Object.values(H.idish).filter(b => b.holat === "tola" && b.faol && mb.some(m => m.id === b.manba)), p = U.jamBashorat(H, tola);
   const kerak = yig(fm, f => (buyurtma(f.id) || {}).kg), bor = mb.filter(m => tola.some(b => b.manba === m.id)), y = U.yol(bor, fm), kam = kerak - p.kg;
   const tart = [...y.yol.filter(x => x.rol !== "fermer"), ...bor.filter(x => y.joysiz.includes(x))], qolgan = mb.filter(m => !bor.includes(m)), joysiz = x => x.lat == null && "joyi belgilanmagan";
-  return gap(tola.length ? `${tola.length} ta idish tayyor` : "Tayyor idish hali yo'q", tola.length ? ulangan([`≈ ${verg(p.kg)} kg (± ${verg(p.xato)})`, y.km > 0 && `${verg(y.km)} km`]) : `Odatda ${esc(H.S.yigish)} atrofida yig'iladi`)
+  if (tola.length && y.yol.length > 1 && yolKm(y.yol) == null) yolOl(y.yol).then(v => { if (v) hisobla(true); });   // yo'l kelgach, km yo'l bo'yicha ko'rinadi
+  return gap(tola.length ? `${tola.length} ta idish tayyor` : "Tayyor idish hali yo'q", tola.length ? ulangan([`≈ ${verg(p.kg)} kg (± ${verg(p.xato)})`, y.km > 0 && `${verg(yolKm(y.yol) ?? y.km)} km`]) : `Odatda ${esc(H.S.yigish)} atrofida yig'iladi`)
     + (!kerak ? eslat("Fermer hali buyurtma bermagan") : !tola.length ? "" : kam > p.xato ? eslat("Fermerga yetmaydi", `${kg(kerak)} so'ragan, taxminan ${kg(kam)} kam. O'rniga ≈ ${kg(kam / H.S.nisbat)} kepak kerak bo'ladi.`, "ogoh") : eslat(kam > 0 ? "Zo'rg'a yetadi" : "Yetadi", `Fermer ${kg(kerak)} so'ragan`))
     + (p.kg > H.S.mashina_kg ? eslat("Bitta mashinaga sig'maydi", `Chegara ${kg(H.S.mashina_kg)}, ${Math.ceil(p.kg / H.S.mashina_kg)} ta qatnov kerak.`, "ogoh") : "")
     + `<div class="yol">` + tart.map((m, i) => joyQ(m, i + 1, ulangan([esc(m.manzil), joysiz(m)]), minilar(idishlari(m.id)))).join("") + (bor.length ? fm.map((f, i) => joyQ(f, tart.length + i + 1, ulangan([buyurtma(f.id) && `${verg(buyurtma(f.id).kg)} kg so'ragan`, joysiz(f)]))).join("") : "") + qolgan.map(m => joyQ(m, 0, yoqmi(m.id, idishlari(m.id)) ? "Bugun qoldiq yo'q" : "Hali belgilamagan")).join("") + `</div>`
@@ -342,16 +343,42 @@ function idishOch(id) {                              // QR'dan kelgan idish
 }
 let xaritaEl = null, xarita = null, qatlam = null;
 const yukla = (teg, o) => new Promise((ok, yoq) => { const e = document.createElement(teg); Object.assign(e, o); e.onload = ok; e.onerror = yoq; document.head.append(e); });
+// Haqiqiy yo'l: OpenStreetMap ma'lumoti, OSRM (routing.openstreetmap.de). Faqat nuqtalar boradi, nomlar emas.
+// Internet yo'q yoki xizmat javob bermasa, null: to'g'ri chiziq va uning km'i qoladi, 1 daqiqadan keyin qayta uriniladi.
+const YOL_URL = "https://routing.openstreetmap.de/routed-car/route/v1/driving/", yolX = new Map();
+const yolKalit = p => p.map(x => `${(+x.lng).toFixed(5)},${(+x.lat).toFixed(5)}`).join(";");
+const yolKm = p => { const b = p.length > 1 && yolX.get(yolKalit(p)); return b && b.v ? b.v.km : null; };
+function yolOl(p) {
+  if (p.length < 2) return Promise.resolve(null);
+  const k = yolKalit(p), b = yolX.get(k);
+  if (b && (b.v || Date.now() - b.t < 60000)) return b.p;
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 10000);
+  const pr = fetch(YOL_URL + k + "?overview=full&geometries=geojson", { signal: c.signal }).then(r => r.json()).then(j => {
+    const r = j.code === "Ok" && j.routes && j.routes[0]; if (!r) return null;
+    const v = { km: r.distance / 1000, daq: Math.max(1, Math.round(r.duration / 60)), chiziq: r.geometry.coordinates.map(([lng, lat]) => [lat, lng]) };
+    yolX.set(k, { v, p: Promise.resolve(v) }); return v;
+  }).catch(() => null).finally(() => clearTimeout(t));
+  yolX.set(k, { t: Date.now(), p: pr }); return pr;
+}
+const yolIzoh = m => { const e = $("#yolIzoh"); if (e) { e.textContent = m; ogir(e); } };
 async function xaritaChiz() {                        // xarita qo'shimcha: yuklanmasa, qolgan hamma narsa ishlayveradi
   const p = U.yol(manbalar().filter(m => idishlari(m.id).some(b => b.holat === "tola")), fermalar()).yol;
   if (!xaritaEl) { xaritaEl = document.createElement("div"); xaritaEl.id = "xarita"; }
   const j = $("#xaritaJoy"); if (!j) return; j.replaceChildren(xaritaEl);
-  try { if (!window.L) await Promise.all([yukla("link", { rel: "stylesheet", href: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" }), yukla("script", { src: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" })]); } catch { xaritaEl.remove(); return; }
+  const yo = yolOl(p);                               // xarita yuklanayotganda yo'l ham so'raladi
+  try { if (!window.L) await Promise.all([yukla("link", { rel: "stylesheet", href: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" }), yukla("script", { src: "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" })]); } catch { xaritaEl.remove(); yolIzoh("Xarita yuklanmadi: internet yo'q. Masofa to'g'ri chiziq bo'yicha."); return; }
   if (!xaritaEl.isConnected || !p.length) return;
   if (!xarita) { xarita = L.map(xaritaEl, { zoomControl: false, scrollWheelZoom: false }); L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "© OpenStreetMap" }).addTo(xarita); qatlam = L.layerGroup().addTo(xarita); }
-  qatlam.clearLayers(); L.polyline(p.map(x => [x.lat, x.lng]), { color: "#0F2A1F", weight: 4 }).addTo(qatlam);
+  qatlam.clearLayers(); const tog = L.polyline(p.map(x => [x.lat, x.lng]), { color: "#0F2A1F", weight: 3, opacity: .45, dashArray: "6 8" }).addTo(qatlam);
   p.forEach((x, i) => L.marker([x.lat, x.lng], { title: x.nom, icon: L.divIcon({ className: "", iconSize: [26, 26], html: `<div style="width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 13px sans-serif;color:#fff;background:${x.rol === "fermer" ? "#178F4B" : "#0F2A1F"};border:2px solid #fff;box-shadow:0 1px 4px #0006">${i + 1}</div>` }) }).addTo(qatlam));
   xarita.invalidateSize(); xarita.fitBounds(p.map(x => [x.lat, x.lng]), { padding: [30, 30], maxZoom: 14 });
+  const v = await yo;
+  if (!xaritaEl.isConnected) return;
+  if (!v) return yolIzoh("Yo'l ma'lumoti yuklanmadi: chiziq va masofa to'g'ri chiziq bo'yicha.");
+  qatlam.removeLayer(tog); const l = L.polyline(v.chiziq, { color: "#0F2A1F", weight: 5, opacity: .85 }).addTo(qatlam);
+  xarita.fitBounds(l.getBounds(), { padding: [30, 30], maxZoom: 15 });
+  const s = $("#yolKm"); if (s) s.textContent = verg(v.km);
+  yolIzoh(`Yo'l bo'yicha, tirbandliksiz ≈ ${v.daq} daqiqa`);
 }
 const xabarEl = $("#xabar"); let xabarT;
 function xabar(m, bekor) {                           // oyna ochiq bo'lsa, xabar uning ustida chiqadi
@@ -375,7 +402,7 @@ const IZOH = `<label for="m_izoh">Izoh</label><textarea id="m_izoh" name="izoh" 
 const A = {
   xaritaOch() {
     const y = U.yol(manbalar().filter(m => idishlari(m.id).some(b => b.holat === "tola")), fermalar());
-    oyna(`Yo'l, ${verg(y.km)} km`, `<div id="xaritaJoy"></div><p class="izoh ort">To'g'ri chiziq bo'yicha hisoblangan</p><a class="tug" target="_blank" rel="noopener" href="https://yandex.uz/maps/?rtext=${y.yol.map(x => x.lat + "," + x.lng).join("~")}&rtt=auto">Yandex xaritada ochish</a>`); xaritaChiz();
+    oyna(`Yo'l, <span id="yolKm">${verg(yolKm(y.yol) ?? y.km)}</span> km`, `<div id="xaritaJoy"></div><p class="izoh ort" id="yolIzoh">Yo'l hisoblanmoqda…</p><a class="tug" target="_blank" rel="noopener" href="https://yandex.uz/maps/?rtext=${y.yol.map(x => x.lat + "," + x.lng).join("~")}&rtt=auto">Yandex xaritada ochish</a>`); xaritaChiz();
   },
   koz(e) { korinish = e.dataset.v; scrollTo(0, 0); hisobla(true); }, yop, chop() { print(); }, skan() { skanBoshla(); },
   sinx() { aloqa = "kutish"; boshChiz(); sinx(); },

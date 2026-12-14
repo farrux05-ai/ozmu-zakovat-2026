@@ -11,6 +11,7 @@ Kadrlar va ovoz (uchala a'zo), ssenariy, MVP ekran yozuvi, kodda chizilgan grafi
 | Xarita ma'lumoti, viloyat chegaralari, qatnov yo'li | © OpenStreetMap hissachilari (Nominatim, OSRM orqali) | ODbL |
 | Xarita plitalari | OpenFreeMap, OpenMapTiles | OpenFreeMap bepul, ma'lumot ODbL |
 | MVP ichidagi xarita | Leaflet 1.9.4 | BSD-2 |
+| Ilovadagi yo'l chizig'i va km | OSRM, routing.openstreetmap.de (FOSSGIS), © OpenStreetMap hissachilari; faqat nuqtalar yuboriladi, nomlar emas | ODbL; bepul, adolatli foydalanish |
 | Effekt "whoosh_short_low" | DJT4NN3R, Freesound #449992 | CC0 1.0 |
 | Effekt "pop" | HyperFrames to'plami | alohida litsenziya yozuvi topilmagan |
 | Ovoz parchasi, ≈3 s | restoran boshqaruvchisi bilan suhbat, ismsiz | suhbatdosh roziligi bilan |
