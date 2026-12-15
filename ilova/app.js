@@ -151,6 +151,9 @@ const toifaQator = o => TOIFALAR.filter(t => o[t] > 0).map(t => qat(nuqta(t) + T
 const ulush = o => `<div class="ulush">${TOIFALAR.filter(t => o[t] > 0).map(t => `<i style="${rang(t)};flex:${o[t]}"></i>`).join("")}</div>` + royxat(toifaQator(o));
 
 const sath = {};                                     // idishning oldingi ko'rsatilgan to'laligi: o'zgargandagina harakatlanadi
+// Rad sababi bazada o'zgarmay saqlanadi (server shu ro'yxat bilan tekshiradi), faqat ko'rinishi yangilangan:
+// 13.12 dan qoida: faqat ovqat, go'shtlisi ham; suyak, plastik, salfetka solinmaydi.
+const SABAB_NOM = { "Go'sht yoki suyak bor": "Suyak bor" }, sababNom = s => esc(SABAB_NOM[s] || s || "");
 const idishNom = b => TOIFA[b.toifa].qisqa + (idishlari(b.manba).filter(x => x.toifa === b.toifa).length > 1 ? " " + b.id.replace(/^.*-\D+/, "") : "");
 function chelak(b, { o, act = "toldi", bashorat } = {}) {
   const tola = b.holat === "tola" && !o, d = tola ? b.daraja : 0, dan = sath[b.id] ?? d; sath[b.id] = d;
@@ -171,7 +174,7 @@ V.bugun = () => {
     : q ? gap("Mashina yo'lga chiqdi", tola ? "To'lgan idishlarni tayyor qo'ying" : "To'lgan idish bo'lsa, uni bosing")
     : yoq ? gap("Bugun qoldiq yo'q", "Idish to'lsa, uni bosing")
     : tola ? gap(`${tola} ta idish tayyor`, keladi) : gap("Qaysi idish to'ldi?", keladi))
-    + chelaklar(b) + rad.map(x => eslat(`${idishNom(x)} olinmadi`, `${esc(x.sabab)}. Qayta ajratib, idishni yana bosing.`, "xato")).join("")
+    + chelaklar(b) + rad.map(x => eslat(`${idishNom(x)} olinmadi`, `${sababNom(x.sabab)}. Qayta ajratib, idishni yana bosing.`, "xato")).join("")
     + (old.length ? royxat(qat("Bugun olib ketildi", kg(yig(old, o => o.netto)))) : "") + (m.rol === "toyxona" ? toylar(m.id) : "") + joyimB("Haydovchi adashmaydi. Hozir shu binoda bo'ling.")
     + (b.length && !tola && !yoq && !q ? `<button class="matnli" data-a="yoq">Bugun qoldiq yo'q</button>` : "");
 };
@@ -261,7 +264,7 @@ V.kuzatuv = () => {
 // ---------- BOSHQARUV ----------
 const TAVSIF = {
   toldi: (d, b) => `${b} ${d.daraja === 50 ? "yarim to'ldi" : "to'ldi"}`, bosh: (d, b) => `${b} belgisi olindi`, yoq: () => "Bugun qoldiq yo'q", toy: d => `To'y: ${kunNom(d.sana)}, ${d.mehmon} mehmon`, qatnov_boshlandi: () => "Qatnov boshlandi",
-  olindi: (d, b) => `${b} tortildi: ${verg(d.netto)} kg`, rad: (d, b) => `${b} olinmadi: ${esc(d.sabab)}`, jonatildi: (d, b, o) => `Jo'natildi: ${verg(yig(Object.values(d.toifalar)))} kg, ${o}`, qabul: (d, b, o) => `Qabul qilindi: ${verg(d.kg)} kg, ${o}`,
+  olindi: (d, b) => `${b} tortildi: ${verg(d.netto)} kg`, rad: (d, b) => `${b} olinmadi: ${sababNom(d.sabab)}`, jonatildi: (d, b, o) => `Jo'natildi: ${verg(yig(Object.values(d.toifalar)))} kg, ${o}`, qabul: (d, b, o) => `Qabul qilindi: ${verg(d.kg)} kg, ${o}`,
   qatnov_tugadi: d => `Qatnov tugadi${d.narx != null ? `, ${pul(d.narx)} so'm` : ""}`, buyurtma: (d, b, o) => `Buyurtma: kuniga ${verg(d.kg)} kg, ${o}`, tolov: (d, b, o) => `To'lov: ${pul(d.summa)} so'm, ${o}`, kuzatuv: (d, b, o) => `Kuzatuv: ${d.yem} ${verg(d.kg)} kg, ${o}`,
 };
 const tavsif = v => TAVSIF[v.tur] ? TAVSIF[v.tur](v.data, `<span class="lot">${esc(v.data.idish)}</span>`, v.oluvchi ? esc(odam(v.oluvchi).nom) : "") : v.tur;
@@ -274,7 +277,7 @@ function diqqat() {
   for (const b of Object.values(H.idish)) if (b.faol) {
     const n = `${esc(odam(b.manba).nom)}: ${idishNom(b).toLowerCase()}`;
     if (b.holat === "tola" && t - b.vaqt > H.S.max_soat * 3600e3) r.push(["xato", `${n} ${Math.floor((t - b.vaqt) / 3600e3)} soatdan beri to'la`, "Bugun olib ketilsin"]);
-    if (b.holat === "rad") r.push(["xato", `${n} olinmadi`, esc(b.sabab)]);
+    if (b.holat === "rad") r.push(["xato", `${n} olinmadi`, sababNom(b.sabab)]);
   }
   for (const j of H.jonatmalar) if (j.qabul && t - j.qabul.vaqt < 3 * 86400e3) {
     if (j.kg && Math.abs(j.qabul.kg - j.kg) / j.kg > .05) r.push(["ogoh", "Kilo to'g'ri kelmadi", `${esc(odam(j.oluvchi).nom)}: jo'natildi ${verg(j.kg)}, qabul ${verg(j.qabul.kg)} kg`]);
@@ -419,7 +422,7 @@ const A = {
   toldi(e) {
     const b = H.idish[e.dataset.id];
     if (b.holat === "tola") return oyna(`${idishNom(b)}, ${b.daraja === 50 ? "yarim" : "to'la"}`, `<p>${katta(qachon(b.vaqt))} da belgilangan</p>${b.daraja === 50 ? `<button class="tug" data-a="belgila" data-id="${b.id}" data-n="100">Endi to'la bo'ldi</button>` : ""}<button class="tug ikki" data-a="boshat" data-id="${b.id}">Adashdim, hali bo'sh</button>`);
-    oyna(`${idishNom(b)}: qancha to'ldi?`, `${b.holat === "rad" ? eslat("O'tgan safar olinmadi", esc(b.sabab), "xato") : ""}<p>Ichida plastik, salfetka, go'sht va suyak bo'lmasin</p><div class="ikkita">${[[50, "Yarim"], [100, "To'la"]].map(([n, t]) => `<button data-a="belgila" data-id="${b.id}" data-n="${n}">${chelakSvg(b.toifa, n)}<b>${t}</b></button>`).join("")}</div>`);
+    oyna(`${idishNom(b)}: qancha to'ldi?`, `${b.holat === "rad" ? eslat("O'tgan safar olinmadi", sababNom(b.sabab), "xato") : ""}<p>Faqat ovqat, go'shtlisi ham. Suyak, plastik va salfetka solmang.</p><div class="ikkita">${[[50, "Yarim"], [100, "To'la"]].map(([n, t]) => `<button data-a="belgila" data-id="${b.id}" data-n="${n}">${chelakSvg(b.toifa, n)}<b>${t}</b></button>`).join("")}</div>`);
   },
   belgila(e) { yop(); const i = yoz("toldi", { idish: e.dataset.id, daraja: +e.dataset.n }); if (i) xabar("Belgilandi", i); },
   boshat(e) { yop(); if (yoz("bosh", { idish: e.dataset.id })) xabar("Belgi olindi"); },
@@ -438,12 +441,12 @@ const A = {
   tort(e) {
     const b = H.idish[e.dataset.id], q = faolQ(), o = q ? q.olindi.filter(x => x.idish === b.id) : [], p = U.bashorat(H, b, 100);
     const qachon = t => kunda(t) === kunda(vaqt()) ? soat(t) : `${kunNom(sana(t))} ${soat(t)}`;
-    const hol = b.holat === "tola" ? `${b.daraja === 50 ? "Yarim to'la" : "To'la"}, ${qachon(b.vaqt)} dan beri` : b.holat === "rad" ? `Oldin olinmagan: ${esc(b.sabab || "")}` : "To'ldi deb belgilanmagan";
+    const hol = b.holat === "tola" ? `${b.daraja === 50 ? "Yarim to'la" : "To'la"}, ${qachon(b.vaqt)} dan beri` : b.holat === "rad" ? `Oldin olinmagan: ${sababNom(b.sabab)}` : "To'ldi deb belgilanmagan";
     oyna(`${idishNom(b)} <span class="sust lot">${esc(b.id)}</span>`, `<div class="idbosh">${chelakSvg(b.toifa, b.holat === "tola" ? b.daraja : 0)}<div><b>${esc(odam(b.manba).nom)}</b><span>${hol}</span></div></div>${o.length ? `<div class="eslat"><b>Tortilgan: ${verg(yig(o, x => x.netto))} kg</b><span>Yana yozsangiz, ustiga qo'shiladi</span><button type="button" class="matnli" data-a="bekorYop" data-id="${o[o.length - 1].id}">Oxirgisini bekor qilish</button></div>` : ""}${yashir("idish", b.id)}`
       + maydon("brutto", "Tarozi ko'rsatgani, kg", "", `class="katta" inputmode="decimal" data-fokus data-i="netto" data-tara="${b.tara}"`) + `<p class="hk" id="netto">Bo'sh idish ${verg(b.tara)} kg ayiriladi</p>${tanla("daraja", [[50, "Yarim edi"], [100, "To'la edi"]], b.holat === "tola" ? b.daraja : 100, "radio", "teng")}<p class="izoh ort">To'la idishda taxminan ${kg(p.kg)} bo'ladi${q ? "" : ". Saqlasangiz, qatnov o'zi boshlanadi"}</p>`, "olindi", "Yuklandi");
     $("#oyna .ich").insertAdjacentHTML("beforeend", `<button class="matnli qizil" data-a="radSora" data-id="${b.id}">Bu idishni olmayman</button>`); ogir($("#oyna"));
   },
-  radSora(e) { oyna("Nega olinmadi?", U.RAD_SABAB.map((s, i) => `<button class="tug ikki" data-a="radYoz" data-id="${e.dataset.id}" data-n="${i}">${s}</button>`).join("") + `<p class="izoh ort">Sabab restoranning telefonida ko'rinadi</p>`); },
+  radSora(e) { oyna("Nega olinmadi?", U.RAD_SABAB.map((s, i) => `<button class="tug ikki" data-a="radYoz" data-id="${e.dataset.id}" data-n="${i}">${sababNom(s)}</button>`).join("") + `<p class="izoh ort">Sabab restoranning telefonida ko'rinadi</p>`); },
   radYoz(e) { yop(); const yangi = !faolQ(), qid = qatnovId(); if (!qid) return; const i = yoz("rad", { idish: e.dataset.id, qatnov: qid, sabab: U.RAD_SABAB[+e.dataset.n] }, yangi ? { vaqt: Math.round(vaqt()) + 1 } : {}); if (i) xabar("Olinmadi deb yozildi", i); },
   jonat() {
     const yk = U.yuk(faolQ()), fm = fermalar(), t = U.taqsim(H, yk, fm); if (!fm.length) return xabar("Fermer qo'shilmagan");
